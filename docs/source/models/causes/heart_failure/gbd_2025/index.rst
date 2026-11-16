@@ -84,6 +84,10 @@ for reasons of confidentiality. This model differs from past approaches in three
 Disease Overview
 ----------------
 
+.. note::
+    The references in this section are AI generated, and must be confirmed.
+
+
 **Heart failure**
 
 Heart failure is a condition in which the heart does not pump enough
@@ -184,6 +188,9 @@ GBD 2025 Modeling Strategy
    with DisMod-AT in place of DisMod-MR 2.1, and to keep the etiology
    proportion machinery. Update this section, the ME identifiers, and
    the references when the GBD 2025 appendix is published.
+
+.. note::
+    The references in this section are AI generated, and must be confirmed.
 
 GBD 2025 Non-Fatal Modeling Strategy
 ++++++++++++++++++++++++++++++++++++
@@ -348,7 +355,9 @@ cirrhosis, and stroke [GBD-2023-NF]_.
    chronic stroke separate. The GBD 2023 reporting hierarchy lists 40
    most-detailed cause-impairment pairs for HF, because it splits
    chronic kidney disease, cirrhosis, and stroke into sub-causes.
-   Check the list against the GBD 2025 appendix.
+   The GBD 2023 computation sequela hierarchy has HF sequelae under
+   42 most-detailed causes. Check the list against the GBD 2025
+   appendix.
 
 Severity splits and disability weights
 ++++++++++++++++++++++++++++++++++++++
@@ -364,39 +373,67 @@ areas. The disability weights below are from Table 4 of the GBD 2023
 appendix [GBD-2023-NF]_. Each row equals the mean and the 2.5th and
 97.5th percentiles of the 1000 draws in the GBD disability-weight
 file for health states 559, 381, 382, and 383 (checked 2026-11-03).
+The table lists the four severity levels as the sequelae that GBD
+creates under each etiology, with the ischemic heart disease
+sequela identifiers as the example (see `Cause Hierarchy`_).
 
 .. todo::
    Check the severity-split proportions and the DW values against
    the GBD 2025 YLD appendix when it is published.
 
-.. list-table:: Severity levels for heart failure and associated disability weights
-   :widths: 15 25 12
+.. list-table:: Sequelae of the heart failure impairment
    :header-rows: 1
+   :widths: 2 1 5 5
 
-   * - Severity level
-     - Lay description
-     - DW (95% CI)
-   * - Controlled, medically managed
-     - Has been diagnosed with clinical heart failure, a chronic
-       disease that requires medication every day and causes some
-       worry but minimal interference with daily activities.
-     - 0.049 (0.031–0.072)
-   * - Mild
-     - Is short of breath and easily tires with moderate physical
-       activity, such as walking uphill or more than a quarter-mile on
-       level ground. The person feels comfortable at rest or during
-       activities requiring less effort.
-     - 0.041 (0.026–0.062)
-   * - Moderate
-     - Is short of breath and easily tires with minimal physical
-       activity, such as walking only a short distance. The person
-       feels comfortable at rest but avoids moderate activity.
-     - 0.072 (0.047–0.103)
-   * - Severe
-     - Is short of breath and feels tired when at rest. The person
-       avoids any physical activity, for fear of worsening the
-       breathing problems.
-     - 0.179 (0.122–0.251)
+   * - Sequela
+     - GBD ID
+     - Health state and disability weight
+     - Notes
+   * - Controlled, medically managed heart failure due to *etiology*
+     - ``rei_id`` 379
+
+       s_5726 (IHD)
+     - Generic uncomplicated disease: worry and daily medication
+
+       DW: 0.049 (0.031–0.072)
+     - Lay description: has been diagnosed with clinical heart
+       failure, a chronic disease that requires medication every day
+       and causes some worry but minimal interference with daily
+       activities. GBD also calls this level treated or asymptomatic
+       heart failure.
+   * - Mild heart failure due to *etiology*
+     - ``rei_id`` 217
+
+       s_383 (IHD)
+     - Heart failure, mild
+
+       DW: 0.041 (0.026–0.062)
+     - Lay description: is short of breath and easily tires with
+       moderate physical activity, such as walking uphill or more
+       than a quarter-mile on level ground. The person feels
+       comfortable at rest or during activities requiring less
+       effort.
+   * - Moderate heart failure due to *etiology*
+     - ``rei_id`` 218
+
+       s_384 (IHD)
+     - Heart failure, moderate
+
+       DW: 0.072 (0.047–0.103)
+     - Lay description: is short of breath and easily tires with
+       minimal physical activity, such as walking only a short
+       distance. The person feels comfortable at rest but avoids
+       moderate activity.
+   * - Severe heart failure due to *etiology*
+     - ``rei_id`` 219
+
+       s_385 (IHD)
+     - Heart failure, severe
+
+       DW: 0.179 (0.122–0.251)
+     - Lay description: is short of breath and feels tired when at
+       rest. The person avoids any physical activity, for fear of
+       worsening the breathing problems.
 
 GBD defines the severity levels by symptoms, not by EF.
 
@@ -422,6 +459,55 @@ intermediate.
 Cause Hierarchy
 +++++++++++++++
 
+Heart failure is not in the GBD cause hierarchy. GBD places it in
+the impairment hierarchy. The relevant portion of the GBD 2023
+reporting impairment hierarchy is as follows:
+
+- Impairments (rei_id 191) [level 0]
+
+  - Heart failure (rei_id 196)
+
+    - Treated heart failure (rei_id 379)
+
+    - Mild heart failure (rei_id 217)
+
+    - Moderate heart failure (rei_id 218)
+
+    - Severe heart failure (rei_id 219)
+
+GBD reports the burden of the impairment as sequelae of the causes
+that produce HF. In the GBD 2023 computation hierarchy, 42
+most-detailed causes have HF sequelae. Each HF sequela carries one
+of the four severity-level ``rei_id`` values above. A cause with no
+other sequela dimension has exactly one HF sequela per severity
+level. For ischemic heart disease, the relevant portion of the GBD
+cause hierarchy is as follows:
+
+- All causes (c_294) [level 0]
+
+  - Non-communicable diseases (c_409)
+
+    - Cardiovascular diseases (c_491)
+
+      - Ischemic heart disease (c_493)
+
+        - Controlled, medically managed heart failure due to
+          ischemic heart disease (s_5726)
+
+        - Mild heart failure due to ischemic heart disease (s_383)
+
+        - Moderate heart failure due to ischemic heart disease
+          (s_384)
+
+        - Severe heart failure due to ischemic heart disease (s_385)
+
+Where a cause has other sequelae with their own health states, GBD
+combines each HF severity level with those health states, for
+example the sequela "Acute ischemic stroke severity level 2, with
+mild heart failure" (s_23212). The health states and disability
+weights of the four severity levels are in `Severity splits and
+disability weights`_.
+
 .. image:: cause_hierarchy_hf.svg
 
 The figure shows the GBD heart failure impairment as the HF
@@ -433,20 +519,53 @@ Restrictions
 
 GBD estimates the HF envelope (ME 2412 and ``rei_id`` 196 in GBD
 2023) for males and females across the full GBD age range. The
-appendix does not state the age range. The GBD 2023 results carry
-nonzero prevalence of HF due to congenital heart anomalies from the
-early neonatal age group upward. In our judgment the etiology mix
-varies strongly with age.
+appendix does not state the age range. In our judgment the etiology
+mix varies strongly with age.
 
 .. todo::
    Confirm the ME and ``rei_id`` of the HF envelope in GBD 2025.
 
-============================  =============================================
-Sex                           Male and female estimated separately
-Age group start               Early Neonatal (``age_group_id`` 2)
-Age group end                 95 plus (``age_group_id`` 235)
-Measures published            Prevalence, YLDs
-============================  =============================================
+The following table describes any restrictions in GBD 2023 on the
+effects of this impairment (such as being only fatal or only
+nonfatal), as well as restrictions on the ages and sexes to which
+the impairment applies. The values are from the GBD 2023 impairment
+hierarchy metadata for ``rei_id`` 196. The four severity-level
+``rei_id`` values carry the same restrictions.
+
+.. list-table:: GBD 2023 Impairment Restrictions
+   :widths: 15 15 20
+   :header-rows: 1
+
+   * - Restriction Type
+     - Value
+     - Notes
+   * - Male only
+     - False
+     -
+   * - Female only
+     - False
+     -
+   * - YLL only
+     - False
+     -
+   * - YLD only
+     - True
+     - GBD publishes prevalence and YLDs for the impairment and no
+       YLLs. Deaths coded to HF are redistributed to the underlying
+       causes (see `GBD 2025 Fatal Modeling Strategy`_).
+   * - YLL age group start
+     - None
+     - No YLLs.
+   * - YLL age group end
+     - None
+     - No YLLs.
+   * - YLD age group start
+     - Early Neonatal (ID=2)
+     - The GBD 2023 results carry nonzero prevalence of HF due to
+       congenital heart anomalies from this age group upward.
+   * - YLD age group end
+     - 95 plus (ID=235)
+     -
 
 
 Vivarium Modeling Strategy
