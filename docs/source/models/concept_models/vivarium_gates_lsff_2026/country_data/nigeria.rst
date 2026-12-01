@@ -48,7 +48,7 @@ rather than only the people sampled.
 Data we use
 +++++++++++
 
-Share of people consuming the vehicle
+Coverage (share of people consuming the vehicle)
 -------------------------------------
 
 NFCMS reports the share of people who consume each vehicle for non-pregnant
@@ -65,8 +65,9 @@ Foundation from INTAKE, by wealth quintile.
 Fortified fraction of the vehicle
 ---------------------------------
 
-The fortified fraction of the vehicle (FFV) is the fraction of the vehicle that
-is fortified, whether or not the fortification is effective. NFCMS records
+The :ref:`fortified fraction of the vehicle (FFV) <lsff_2026_ffv>`
+is the fraction of the vehicle that is fortified, whether or not the
+fortification is effective. NFCMS records
 whether respondents consumed food that is labelled as fortified. We estimate FFV
 as:
 
@@ -75,7 +76,7 @@ as:
   \text{FFV} = \frac{\text{share who consumed the vehicle labelled as fortified}}
   {\text{share who consumed the vehicle}}
 
-These values were reported for non-pregnant women, stratified by wealth
+These values were only reported for non-pregnant women, stratified by wealth
 quintile, and we apply them to all population groups.
 
 .. note::
