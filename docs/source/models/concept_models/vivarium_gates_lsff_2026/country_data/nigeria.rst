@@ -48,14 +48,15 @@ rather than only the people sampled.
 Data we use
 +++++++++++
 
-Coverage (share of people consuming the vehicle)
--------------------------------------
+Coverage
+--------
 
-NFCMS reports the share of people who consume each vehicle for non-pregnant
-women, pregnant women, and children under five. For non-pregnant women it also
-breaks this down by wealth quintile, and for children under five by sex. NFCMS
-doesn't report the share consuming rice, so we use values provided by the Gates
-Foundation from INTAKE, by wealth quintile.
+NFCMS reports :ref:`coverage <lsff_2026_coverage>`, the share of people who
+consume each vehicle, for non-pregnant women, pregnant women, and children
+under five. For non-pregnant women it also breaks this down by wealth
+quintile, and for children under five by sex. NFCMS doesn't report coverage
+of rice, so we use values provided by the Gates Foundation from INTAKE, by
+wealth quintile.
 
 .. note::
 
@@ -65,11 +66,10 @@ Foundation from INTAKE, by wealth quintile.
 Fortified fraction of the vehicle
 ---------------------------------
 
-The :ref:`fortified fraction of the vehicle (FFV) <lsff_2026_ffv>`
-is the fraction of the vehicle that is fortified, whether or not the
-fortification is effective. NFCMS records
-whether respondents consumed food that is labelled as fortified. We estimate FFV
-as:
+The :ref:`fortified fraction of the vehicle (FFV) <lsff_2026_ffv>` is the
+fraction of the vehicle that is fortified, whether or not the fortification is
+effective. NFCMS records whether respondents consumed food that is labelled as
+fortified. We estimate FFV as:
 
 .. math::
 
@@ -120,15 +120,16 @@ divided by the mean, and apply it to intake among consumers.
   all vehicles in Nigeria, and expand the explanation of why the wheat flour and
   rice SDs didn't fit the consumer/non-consumer split.
 
-The model needs usual intake by wealth quintile, age, and sex. NFCMS reports
-intake for non-pregnant women, pregnant women, and children under five. Intake
-by wealth quintile is only reported for non-pregnant women. Children under five
+The pregnancy simulation part of the model needs usual intake by wealth
+quintile, age, and sex. NFCMS reports intake for non-pregnant women, pregnant
+women, and children under five. Intake by wealth quintile is only reported for
+non-pregnant women. Children under five
 don't have quintile-specific values, so we spread their mean and SD across
 quintiles using the wealth pattern of non-pregnant women.
 
 NFCMS has no values for ages 5–15, so we use the average of the values for
 children under five and for non-pregnant women. We don't model children under
-five in this part of the model, so the under-five values are only used to
+five in the pregnancy simulation, so the under-five values are only used to
 calculate this average, which gives consumption for women aged 10–14 in the
 pregnancy simulation. NFCMS reports intake by sex only for children under five.
 For men aged 15 and over, we multiply the non-pregnant women values by the ratio
