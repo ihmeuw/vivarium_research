@@ -81,7 +81,9 @@ Please follow the steps below to ensure consistent and accurate processing of co
    to empirically observed costs) and ensure that we do not have duplicate 
    entries for the same cost category value (e.g., multiple includded studies
    might independtly report product cost from a single source such as the UNICEF
-   Supply Catalog).
+   Supply Catalog). This step is also important for tracking how each raw extracted
+   estimate needs to be translated into a standardized format of cost per individual
+   treated (more on this in the next step).
 
 **Step 3**
    Manually process the input data for MR-BRT:
@@ -145,17 +147,8 @@ Please follow the steps below to ensure consistent and accurate processing of co
         the team drive). Follow the naming convention for each intervention
         CSV: ``mncnh_costing_extraction_{intervention}.csv``. 
         Please update the README file in the same directory accordingly.
-
-Below is an example of what the final CSV should look like.
-
-       .. csv-table:: Example rows from the processed IFA input data
-          :header: study,intervention_​name,total_​cost,standard_​error,location,currency_​type,currency_​year,product_​cost_​included,...,infrastructure_​cost_​included,modeled_​vs_​observed,addit_​stratification
-
-          zeng_2009,ifa,8.8,0,china,USD,2007,1,...,0,observed,
-          pandav_1998,ifa,3.6,0,india,INR,1995,1,...,1,observed,
-          kashi_2019,ifa,12.98,0,pakistan,USD,2016,0,...,0,modeled,
-          shaheen_2015,ifa,3.09,0,bangladesh,USD,2013,0,...,0,observed,facility type (NGO run CNC)
-          ...,...,...,...,...,...,...,...,...,...,...,...
+        See ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt\mncnh_costing_extraction_mms_2026-10-12.csv``
+        as an example of the expected format for the processed CSV.
 
 Meta-regression analysis with MR-BRT 
 ------------------------------------
