@@ -157,6 +157,13 @@ Meta-regression analysis with MR-BRT
 Why MR-BRT?
 +++++++++++
 
+MR-BRT (Meta-Regression with Bayesian priors, Regularization, and Trimming) is a mixed-effects modeling tool developed by IHME that we are using to conduct our meta-regression analysis for each intervention in our portfolio.
+It is typically used at IHME for calculating relative risks for the GBD, but we are applying it for use in a costing context.
+It is well-suited for our input data, for which each intervention has a relatively small number of studies with one or more rows of costs each, reporting different combinations of cost categories and other stratifications.
+Through the inclusion of fixed effects and random effects in our models, MR-BRT can account for both between-study and within-study variation among input costs annd allow us to predict costs for each cost category with uncertainty.
+
+
+
 .. todo:: 
 
   Explain what MR-BRT is and why it was chosen for this meta-regression analysis.
@@ -165,13 +172,18 @@ Why MR-BRT?
 Helpful resources
 +++++++++++++++++
 
-.. todo:: 
+.. list-table:: Helpful resources for MR-BRT and meta-regression
+  :header-rows: 1
+  :widths: 30 70
 
-  Add links: 
-
-    - MR-BRT docs
-    - ST-GPR docs
-    - Meta-regression learning resources (link to meta-regression page on Vivarium Research; link to Health Metrics Toolbox) 
+  * - Resource
+    - Description
+  * - `MR-BRT documentation <https://mrtool.readthedocs.io/en/latest/index.html>`__
+    - Documentation for ``mrtool``, the Python package that implements MR-BRT
+  * - :ref:`Meta-analyses and meta-regressions (Vivarium Research) <meta_analyses_and_meta_regressions>`
+    - Vivarium Research page on meta-analyses and meta-regressions 
+  * - `Health Metrics Toolbox <https://scicomp-docs.ihme.washington.edu/msca/book/current/01-introduction.html>`__
+    - IHME learning resource on meta-regression and MR-BRT 
 
 Using MR-BRT 
 ++++++++++++
