@@ -76,6 +76,12 @@ Please follow the steps below to ensure consistent and accurate processing of co
 **Step 2**
    Summarize the data sources for each cost category estimate (if reported by
    a given included study) in the Excel sheet linked `here <https://uwnetid.sharepoint.com/:x:/r/sites/ihme_simulation_science_team/_layouts/15/Doc.aspx?sourcedoc=%7B4FC73C66-8D1E-49CC-904B-8CC74C111EF1%7D&file=mncnh_costing_extraction_summary.xlsx&action=default&mobileredirect=true&share=cQpmPMdPHo3MSZBLjMdMER7xEgUDA-Jn1arthdXOR8lOElQFBg>`__.
+   By doing this, we can track how specific values are informed in included
+   studies (particularly for those studies that use modeled as opposed 
+   to empirically observed costs) and ensure that we do not have duplicate 
+   entries for the same cost category value (e.g., multiple includded studies
+   might independtly report product cost from a single source such as the UNICEF
+   Supply Catalog).
 
 **Step 3**
    Manually process the input data for MR-BRT:
