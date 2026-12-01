@@ -56,10 +56,9 @@ Data we use
   amount covers the whole household; HCES doesn't record individual intake.
 - HCES records the source of consumption: whether the item was purchased,
   home-grown, both, collected for free, exchanged, received as a gift, or
-  received free through PDS. It also records how much of the total was
-  home-produced. We use this to separate purchased consumption, which may have
-  been industrially processed and fortified, from consumption that never passed
-  through industry.
+  received free through PDS. We use this to separate purchased consumption,
+  which may have been industrially processed and fortified, from consumption
+  that never passed through industry.
 - HCES records meals eaten by each household member in the last 30 days. Meals
   are split into meals at home, meals from school or balwadi (the government
   feeding programs above), meals from an employer, paid meals, and other meals.
@@ -136,12 +135,14 @@ Fortifiability
 --------------
 
 A vehicle can only be fortified if it passes through industrial processing. Food
-that people grow and eat themselves, or receive as gifts or in exchange, is not
-fortifiable. HCES lets us estimate the proportion purchased: the share of a
-group's consumption that was bought rather than home-grown or obtained in
-other ways. Food obtained through PDS, whether paid for or free, counts as
-purchased. This share is weighted by the amount consumed, so it describes the
-share of the food eaten.
+that people grow and eat themselves, or receive as gifts or in exchange (which
+we assume was grown locally by others), is not fortifiable. HCES lets us
+estimate the proportion of vehicle received through government programs, as well
+as the proportion of non-government vehicle that is purchased (the share of a
+group's consumption that was bought rather than home-grown or obtained in other
+ways). We consider all food obtained through PDS, whether paid for or free, to
+be fortifiable. This share is weighted by the amount consumed, so it describes
+the share of the food eaten.
 
 Not all purchased food is industrially produced either. The fraction of
 purchased food that is industrially produced is provided by the Gates
@@ -153,6 +154,9 @@ purchased, which breaks the national value down by sex, age, and wealth.
 
 Rice as a special case
 ++++++++++++++++++++++
+
+Rice baseline fortification
+---------------------------
 
 The Government of India has mandated fortified rice across all government food
 schemes and reported that 100% of rice distributed through these schemes was
@@ -176,15 +180,29 @@ group:
 
 - the share of people eating any government rice
 - the share eating only government rice
-- among people eating both kinds, the average proportion of their rice that is
-  government rice
+- among people eating both kinds, the average proportion and standard deviation
+  of their rice that is government rice
 
-The first two are multiplied by the fraction of government rice that is
-fortified (provided by the Gates Foundation). This gives, for each group, the
-share of people eating any fortified rice and the share eating only fortified
-rice. We assume non-government rice is not fortified at baseline, so for people
-eating both kinds, the proportion of their rice that is fortified is the same as
-their proportion of government rice.
+Not all government rice is fortified at baseline. The Gates Foundation provides
+the fraction of government rice that is fortified, which is the fortified
+fraction of fortifiable (FFF) for government rice. We apply this fraction to
+people rather than to rice. We do not assume that each person's government rice
+is partly fortified. Instead, we assume that this fraction of people eating
+government rice have all of their government rice fortified, and the rest have
+none of it fortified.
+
+The first two shares are multiplied by this fraction. This gives, for each
+group, the share of people eating any fortified rice and the share eating only
+fortified rice.
+
+We assume non-government rice is not fortified at baseline. So among people
+eating both kinds, those whose government rice is fortified have the same
+proportion of fortified rice as government rice. Those whose government rice is
+not fortified eat no fortified rice. HCES does not tell us whose government rice
+is fortified, so we calculate the average proportion and standard deviation of
+government rice among everyone eating both kinds. We use these for the people
+whose government rice is fortified, assuming that whether someone's government
+rice is fortified does not depend on how much government rice they eat.
 
 .. _lsff_2026_india_rice_fortifiability:
 
