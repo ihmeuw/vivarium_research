@@ -281,7 +281,7 @@ Common data needed in all scenarios
 
 Certain data is needed for each fortificant scenario (including
 intervention, baseline, and zero scenarios). This section lists these
-common data needs, which can be broadly categorized as vechicle
+common data needs, which can be broadly categorized as vehicle
 consumption data or vehicle fortification data. All the data needs
 depend on the location and vehicle (the arm). The following table lists
 each data need and the additional variables it is (or may be) stratified
@@ -314,7 +314,7 @@ by.
         * wealth quintile
 
 Observe that the table includes the four components (coverage,
-consolidation, FFF, effectiveness) of effective coverage , which is
+consolidation, FFF, effectiveness) of effective coverage, which is
 usually the quantity the model cares about.
 
 Note that not every possible stratification will apply to every data
@@ -327,7 +327,7 @@ Vehicle consumption data
 
 * Different parts of our model apply to different population groups. For
   example, the pregnancy simulation applies only to pregnant people, the
-  neural tub defects model applies to women and birthing people of
+  neural tube defects model applies to women and birthing people of
   reproductive age, and the iron anemia model applies to all ages and
   sexes. So which population we need data for depends on the
   fortificant. If we can't find consumption data for the population
