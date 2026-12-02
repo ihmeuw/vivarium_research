@@ -92,6 +92,8 @@ Components of effective coverage
 When considering the coverage of food fortification, we are usually
 interested in "effective coverage":
 
+.. _lsff_2026_effective_coverage:
+
 effective coverage
   The fraction of the population that eats a given vehicle that is
   fortified to standard.
@@ -120,17 +122,25 @@ effective coverage
 Effective coverage can be factored into four separate measures, and it will
 be useful to measure these separately:
 
+.. _lsff_2026_coverage:
+
 coverage
   The fraction of the population that consumes the vehicle, whether
   fortified or not.
+
+.. _lsff_2026_consolidation:
 
 consolidation (fortifiability)
   The fraction of the vehicle that is fortifiable (e.g., industrially
   produced).
 
+.. _lsff_2026_fff:
+
 fortified fraction of fortifiable (FFF)
   The fraction of fortifiable vehicle that is fortified, effectively
   or not.
+
+.. _lsff_2026_effectiveness:
 
 effectiveness
   The fraction of fortified vehicle that meets the fortification
@@ -145,8 +155,12 @@ With these definitions, it follows that
 The four components of effective coverage can be grouped in different
 ways; we will sometimes use the following composite measures:
 
+.. _lsff_2026_ffv:
+
 fortified fraction of vehicle (FFV)
   The fraction of the vehicle that is fortified, effectively or not.
+
+.. _lsff_2026_compliance:
 
 compliance
   The fraction of fortifiable vehicle that meets the fortification
