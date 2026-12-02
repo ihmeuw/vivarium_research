@@ -308,7 +308,7 @@ Here is a table summarizing the data that GF provides.
           values in the literature. In this case, we can cross-check
           what we find against the GF values, and we may prefer the
           literature values in some cases.
-        * The consolidation and copliance values from GF depend only on
+        * The consolidation and compliance values from GF depend only on
           the location and vehicle, not the nutrient. However, in some
           cases it may be better to use nutrient-specific values,
           particularly for current estimates.
