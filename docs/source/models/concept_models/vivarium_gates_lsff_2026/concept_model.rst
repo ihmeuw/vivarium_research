@@ -312,7 +312,16 @@ Here is a table summarizing the data that GF provides.
           the location and vehicle, not the nutrient. However, in some
           cases it may be better to use nutrient-specific values,
           particularly for current estimates.
-        * None of these values are stratified by wealth quintile.
+        * These are all national estimates, not varying by subnational
+          location.
+        * None of these values are stratified by wealth quintile in the
+          GF spreadsheet. If we have microdata available for a location
+          (e.g., HCES in :ref:`India <lsff_2026_india_data>`), we may
+          use it to stratify the GF data by wealth quintile (e.g., we
+          multiply India consolidation by the proportion of vehicle
+          purchased in each quintile to stratify by wealth, using the
+          assumption that the consolidation numbers apply only to
+          purchased vehicles).
     * - Typically use literature values
       - * coverage (same in baseline and intervention)
         * intake per-capita in g/day (mean only)
