@@ -344,9 +344,9 @@ Vehicle consumption data
   which case we may need to do additional processing to align them with
   our model's age groups.
 * When consumption data is stratified by wealth quintile, our data
-  processing code requires an overall value for the total population as
-  well, and it then verifies that the overall value is roughly
-  consistent with the quintiles.
+  processing code has the option to compare the quintile values to an
+  overall value for the total population in order to check whether the
+  quintile values are roughly consistent with the total.
 * Some nutrient → outcome pathways use intake data while others do not.
   Whether intake data is needed depends on whether we use a
   dose-response model in the pathway or whether we have an effect size
@@ -379,7 +379,9 @@ Vehicle fortification data
 * While it is theoretically possible for vehicle consolidation
   (fortifiability) to depend on the fortificant, in practice we
   generally assume that consolidation is a property of the vehicle
-  itself, independent of the fortificant.
+  itself, independent of the fortificant. Consolidation may, however,
+  depend on wealth quintile if we have data that indicates how much
+  fortifiable food people in different wealth quintiles are eating.
 * We sometimes have data showing that FFV (fortified fraction of
   vehicle) varies by wealth quintile, which makes sense if people in
   different quintiles are getting their food from different sources. We
