@@ -267,6 +267,8 @@ counterfactual in which no fortification occurs. These will be used as
 reference scenarios for evaluating the impact of the intervention
 scenarios.
 
+.. _lsff_2026_interventions:
+
 Interventions
 +++++++++++++
 
@@ -300,7 +302,8 @@ by.
 
           * mean
           * standard deviation
-      - * population (WRA, Children U5, or all), or more generally,
+      - * population (pregnant people, WBPRA, or all), or more
+          generally,
 
           * age
           * sex
@@ -328,11 +331,13 @@ Vehicle consumption data
 * Different parts of our model apply to different population groups. For
   example, the pregnancy simulation applies only to pregnant people, the
   neural tube defects model applies to women and birthing people of
-  reproductive age, and the iron anemia model applies to all ages and
-  sexes. So which population we need data for depends on the
-  fortificant. If we can't find consumption data for the population
-  group we're interested in, we may need to fill in this data based on
-  data about a different population group.
+  reproductive age (WBPRA), and the iron anemia model applies to all
+  ages and sexes. So which population we need data for depends on the
+  fortificant; see the individual :ref:`intervention pages
+  <lsff_2026_interventions>` for more details on which ages and sexes
+  are modeled in each pathway. If we can't find consumption data for the
+  population group we're interested in, we may need to fill in this data
+  based on data about a different population group.
 * When consumption data is stratified by age in the data source, the age
   groups may not exactly match the age groups used in our model, in
   which case we may need to do additional processing to align them with
