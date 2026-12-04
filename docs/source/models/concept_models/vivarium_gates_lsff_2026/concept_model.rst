@@ -86,7 +86,7 @@ pathways for each nutrient. Since the modeling strategy is dependent on
 the pathway and hence the nutrient, it will be convenient to organize
 certain parts of the documentation by nutrient.
 
-.. _effective_coverage_components:
+.. _lsff_2026_effective_coverage_components:
 
 Components of effective coverage
 --------------------------------
@@ -317,8 +317,9 @@ by.
         * wealth quintile
 
 Observe that the table includes the four components (coverage,
-consolidation, FFF, effectiveness) of effective coverage, which is
-usually the quantity the model cares about.
+consolidation, FFF, effectiveness) of :ref:`effective coverage
+<lsff_2026_effective_coverage_components>`, which is usually the
+quantity the model cares about.
 
 Note that not every possible stratification will apply to every data
 need in a category, and whether we stratify or not depends on what data
@@ -356,9 +357,9 @@ Partial fortification coverage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 As noted when we defined :ref:`effective coverage
-<effective_coverage_components>` above, effective coverage does not
-capture the fact that people can eat some fortified vehicle and some
-non-fortified vehicle. Since the Vivarium microsimulations model
+<lsff_2026_effective_coverage_components>` above, effective coverage
+does not capture the fact that people can eat some fortified vehicle and
+some non-fortified vehicle. Since the Vivarium microsimulations model
 individual people, these models can handle this situation directly if
 given the following additional data:
 
@@ -377,10 +378,11 @@ Vehicle fortification data
   (fortifiability) to depend on the fortificant, in practice we
   generally assume that consolidation is a property of the vehicle
   itself, independent of the fortificant.
-* We sometimes have data showing that FFV varies by wealth quintile,
-  which makes sense if people in different quintiles are getting their
-  food from different sources. We could encode this difference by
-  stratifying either consolidation or FFF by wealth quintile.
+* We sometimes have data showing that FFV (fortified fraction of
+  vehicle) varies by wealth quintile, which makes sense if people in
+  different quintiles are getting their food from different sources. We
+  could encode this difference by stratifying either consolidation or
+  FFF (fortified fraction of fortifiable) by wealth quintile.
 * In general, FFF may or may not vary by fortificant.
 * Sometimes we have fortificant-specific data for effectiveness,
   and sometimes we don't. Typically, we will assume that effectiveness
