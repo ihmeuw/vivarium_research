@@ -351,7 +351,9 @@ Vehicle consumption data
   Whether intake data is needed depends on whether we use a
   dose-response model in the pathway or whether we have an effect size
   that only depends on a binary fortification variable indicating
-  whether a vehicle is fortified or not.
+  whether a vehicle is fortified or not. See the :ref:`intervention
+  pages <lsff_2026_interventions>` for details about whether a
+  particular pathway requires vehicle intake data.
 
 Partial fortification coverage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
