@@ -26,8 +26,6 @@ World Food Programme [WFP-Rice-Bangladesh]_ [WFP-2019]_.
 Data we use
 +++++++++++
 
-All consumption data we use comes from the Gates Foundation.
-
 Coverage
 --------
 
