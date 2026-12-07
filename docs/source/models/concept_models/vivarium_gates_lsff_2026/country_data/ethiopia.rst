@@ -43,10 +43,9 @@ sex, or age, so we use the same values for all population groups in our model.
 Intake of the vehicle
 ---------------------
 
-Mean intake is reported in grams per capita per day among women aged 15 to 49,
-by wealth quintile. This covers the vehicle in any form, not only the
-fortifiable (industrially processed) portion. We divide it by national
-coverage to get intake among consumers, which is what the model uses:
+The Gates Foundation provided the mean intake of each vehicle. Mean intake is
+reported in grams per capita per day, by wealth quintile. We divide it by
+national coverage to get intake among consumers, which is what the model uses:
 
 .. math::
 
@@ -56,13 +55,7 @@ coverage to get intake among consumers, which is what the model uses:
 .. note::
 
   Some of these values differ substantially from the EFNS final report
-  [EFNS-2021]_, possibly because they come from preliminary results.
-
-.. note::
-
-  The final report also gives grams per day among consumers for wheat and
-  edible oil. These may be more accurate to use, since coverage only counts the
-  fortifiable vehicle while intake counts the vehicle in any form.
+  [EFNS-2021]_. The source of these numbers is unclear.
 
 The source of the standard deviation (SD) of intake differs by vehicle. For
 salt, we use the SD from a 24-hour recall survey of adults in Addis Ababa
@@ -84,10 +77,6 @@ Assumptions and limitations
 Several assumptions above affect the results and should be kept in mind when
 interpreting them:
 
-- The NTD and anemia models use the average intake among consumers in each
-  wealth quintile and don't account for how intake varies between women. This
-  may bias the estimated impact, because the effect of folate on NTD risk isn't
-  linear.
 - Coverage is a household-level share, applied here to women of reproductive
   age. It is one national value applied to every wealth quintile, sex and age
   group, even though coverage likely differs across them.
