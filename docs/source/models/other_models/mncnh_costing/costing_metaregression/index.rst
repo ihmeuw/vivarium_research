@@ -134,6 +134,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
       - **Location** (which we will likely use as a covariate in our models),
         e.g., a study that reports separate costs for three countries or
         regions.
+      - **Year**, i.e., the year in which the cost data were collected or reported (not year of publication necessarily).
       - **Other stratifications**, e.g., a study that reports the unit costs of
         three different formulations of IV iron. Please include each of these
         estimates in their own row, but record the details in the ``addit_stratification``
