@@ -95,6 +95,12 @@ between the simulation and reality, making validation failures clear. However, a
 verification as well. For example, a value could have changed unexpectedly, significantly and systematically since the base version 
 due to a bug in the model implementation, but still be within a confidence interval. 
 
+- verification should be exact?
+- both v&ving model after, and changes
+- understanding why a change happened - "expected behavior" = v&V concern?
+- sometimes the target is the base model
+- asserts?
+
 There are a number of different kinds of plots in our V&V notebooks, which may require slightly different kinds of interpretation. 
 The remainder of this section will show examples and discuss how to determine if the plots validate the model or not, 
 but keep in mind verification should also be considered, somewhat separately. 
@@ -104,6 +110,8 @@ but keep in mind verification should also be considered, somewhat separately.
 
 Types of plots
 ^^^^^^^^^^^^^^
+
+- todo sex to generalize beyond mncnh
 
 A common style of V&V plot plots the error of a simulation value, relative to its value in the artifact. Often this relative error 
 is plotted for every age group-draw combination, as in the right-hand plots in 
@@ -116,6 +124,9 @@ You'll notice that while many draw-level values are outside the target lines, th
 Without plotting age group-specific confidence intervals as a reference for draw-level uncertainty, these arbitrary age group mean 
 targets are the best we can do.
 
+- actually, the plots match up draws bt sim and artifact, for large population we'd expect everything to be close to target
+- means over draws reduce stochastic uncertainty
+
 Some plots do include confidence intervals, such as 
 `these <https://app.reviewnb.com/ihmeuw/vivarium_gates_mncnh/blob/main/tests%2Fmodel_notebooks%2Fresults%2Fexecuted%2Fhemoglobin.ipynb/file/#comment-nb-e2329fde>`__ 
 for anemia YLDs per pregnancy by age group. 
@@ -123,6 +134,11 @@ Both the simulation and artifact values plot confidence intervals representing d
 and we generally consider these to be validating if the bars are overlapping. 
 `Bar charts <https://app.reviewnb.com/ihmeuw/vivarium_gates_mncnh/blob/main/tests%2Fmodel_notebooks%2Fresults%2Fexecuted%2Ffacility_choice.ipynb/file/#comment-nb-cc651efb>`__
 are similar. 
+
+- not passing, plots below explain why we feel ok about it (good example of investiation - we understand the reason why these are different and think its ok)
+- systematic overestimation
+-
+
 
 For other plots, the simulation and artifact values vary more significantly by the value they're plotted against. 
 `For example <https://app.reviewnb.com/ihmeuw/vivarium_gates_mncnh/blob/main/tests%2Fmodel_notebooks%2Finteractive%2Fexecuted%2Finteractive_simulation_hemoglobin.ipynb/file/#comment-nb-f7889738>`__ 
@@ -139,6 +155,8 @@ Without confidence intervals, matching the expected pattern of change over diffe
 .. note::
   Note about stochastic variation and standard errors to set up that part of 'new tests' section?
 
+
+- mentioning apporaches not subject to stochastic uncertainty - eg looking at pipeline mortality risk values rather than mortality rates
 
 Investigating concerns
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -185,6 +203,9 @@ Some, sorted loosely by how time consuming they are and therefore which to consi
   in the ways described above, evaluating a pipeline modification sequence, and creating temporary PRs in order to utilize a 
   ReviewNB diff between two branches other than what you were originally looking at (to narrow down issues that could have been 
   introcuced in any of multiple branches).
+
+- Ali interactive sim 
+- print things that modify a given value - check that our checks are adequately controlling for these factors
 
 Adding new checks
 -----------------
