@@ -52,9 +52,15 @@ GBD 2023 Modeling Strategy
 
   The low hemoglobin risk factor was NOT included in the GBD 2023 risk factors capstone publication (release ID 16). However, estimates specific to the low hemoglobin risk factor that were used to inform the low hemoglobin burden of proof publication are available within release ID 33 (`see details here <https://hub.ihme.washington.edu/spaces/GBDdirectory/pages/171583888/Releases+rounds+and+versioning>`__). Release ID 33 should be used to pull all data related to the low hemoglobin risk effects -- note that release ID 16 may return data, but it is expected to be outdated.
 
-    Note that :ref:`low hemoglobin risk exposure <2023_hemoglobin_exposure>` values are expected to be similar between release ID 16 and 33, although there appear to be at least slight rounding differences. We have used release ID 33 to inform low hemoglobin risk exposure in the MNCNH portfolio model.
+  Note that :ref:`low hemoglobin risk exposure <2023_hemoglobin_exposure>` values also have some differences between release ID 16 and 33.
+  We have received a recommendation from the anemia modeling team to use release ID 33,
+  so we have done so for low hemoglobin risk exposure in the MNCNH portfolio model.
 
-    **NOTE:** As of September, 2026, low hemoglobin risk factor estimates from release ID 33 are reported to be unavailable via ``get_model_estimates`` shared functions despite being available in the now deprecated ``get_draws`` according to correspondence with central computation. They have advised us to store these estimates as flat files rather than accessing them via shared functions. TODO: Include filepath when Hussain has it active.
+  The new shared function :code:`get_machinery_estimates` is unable to pull relative risk values for the low hemoglobin risk factor,
+  because the relevant estimates were not "translated" to the new "point estimate, reduced draws" (PERD) format.
+  As a workaround, we have had the central computation team save the RRs to a flat file which can be found at
+  :code:`/mnt/team/simulation_science/pub/data/hemoglobin_release33/hemoglobin_relative_risk.parquet`.
+  For more information about this, see `this helpdesk ticket <https://help.ihme.washington.edu/servicedesk/customer/portal/5/CCMHD-25003>`__.
 
   See `the pre-print for the GBD burden of proof model of low hemoglobin publication here <https://www.researchsquare.com/article/rs-7567885/v1>`__ for all details on the low hemoglobin risk modeling strategy.
 
