@@ -139,7 +139,7 @@ relationship of :math:`F` on :math:`\text{RBC}`, so :math:`\varepsilon`
 is the effect size of the model.
 
 However, [Marchetta-2015]_ looked specifically at natural food folate as
-opposed to synthetic folic acid from fortification. Thus, rather rather
+opposed to synthetic folic acid from fortification. Thus, rather
 than using Marchetta's value of :math:`\varepsilon = 0.64` for the
 elasticity, we derive a different value, :math:`\varepsilon = 0.43`,
 based on [Crider-2019]_ and [Tessema-2026]_, which looked specifically
