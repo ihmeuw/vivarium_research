@@ -232,6 +232,14 @@ old.
 .. todo::
     Describe the details and data inputs of the folate anemia model.
 
+Assumptions and limitations
++++++++++++++++++++++++++++
+
+* The NTD model uses the average folate intake among consumers in each
+  wealth quintile and does not account for how intake varies between
+  women. This may bias the estimated impact, because the effect of
+  folate on NTD risk isn't linear.
+
 References
 ++++++++++
 
