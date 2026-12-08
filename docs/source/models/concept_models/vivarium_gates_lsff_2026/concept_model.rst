@@ -86,11 +86,15 @@ pathways for each nutrient. Since the modeling strategy is dependent on
 the pathway and hence the nutrient, it will be convenient to organize
 certain parts of the documentation by nutrient.
 
+.. _lsff_2026_effective_coverage_components:
+
 Components of effective coverage
 --------------------------------
 
 When considering the coverage of food fortification, we are usually
 interested in "effective coverage":
+
+.. _lsff_2026_effective_coverage:
 
 effective coverage
   The fraction of the population that eats a given vehicle that is
@@ -120,17 +124,25 @@ effective coverage
 Effective coverage can be factored into four separate measures, and it will
 be useful to measure these separately:
 
+.. _lsff_2026_coverage:
+
 coverage
   The fraction of the population that consumes the vehicle, whether
   fortified or not.
+
+.. _lsff_2026_consolidation:
 
 consolidation (fortifiability)
   The fraction of the vehicle that is fortifiable (e.g., industrially
   produced).
 
+.. _lsff_2026_fff:
+
 fortified fraction of fortifiable (FFF)
   The fraction of fortifiable vehicle that is fortified, effectively
   or not.
+
+.. _lsff_2026_effectiveness:
 
 effectiveness
   The fraction of fortified vehicle that meets the fortification
@@ -145,8 +157,12 @@ With these definitions, it follows that
 The four components of effective coverage can be grouped in different
 ways; we will sometimes use the following composite measures:
 
+.. _lsff_2026_ffv:
+
 fortified fraction of vehicle (FFV)
   The fraction of the vehicle that is fortified, effectively or not.
+
+.. _lsff_2026_compliance:
 
 compliance
   The fraction of fortifiable vehicle that meets the fortification
@@ -265,6 +281,8 @@ counterfactual in which no fortification occurs. These will be used as
 reference scenarios for evaluating the impact of the intervention
 scenarios.
 
+.. _lsff_2026_interventions:
+
 Interventions
 +++++++++++++
 
@@ -274,14 +292,198 @@ on the :ref:`LSFF interventions page <lsff_intervention_models>`:
 * :ref:`Folic acid fortification <folic_acid_fortification>`
 * :ref:`Iron fortification <iron_fortification>`
 
-Data needed for model
-+++++++++++++++++++++
+Common data needed in all scenarios
++++++++++++++++++++++++++++++++++++
+
+Certain data is needed for each fortificant scenario (including
+intervention, baseline, and zero scenarios). This section lists these
+common data needs, which can be broadly categorized as vehicle
+consumption data or vehicle fortification data. All the data needs
+depend on the location and vehicle (the arm). The following table lists
+each data need and the additional variables it is (or may be) stratified
+by.
+
+.. list-table:: Data needs for each fortificant scenario
+    :header-rows: 1
+    :widths: 20 40 40
+
+    * - Category
+      - Data needed by model
+      - Additional stratifications
+    * - Vehicle consumption data
+      - * coverage (% of population)
+        * intake per capita (g/day)
+
+          * mean
+          * standard deviation
+      - * population (pregnant people, WBPRA, or all), or more
+          generally,
+
+          * age
+          * sex
+        * wealth quintile
+    * - Vehicle fortification data
+      - * consolidation (% of vehicle)
+        * FFF (% of fortifiable)
+        * effectiveness (% of fortified)
+        * nutrient concentration (ppm)
+      - * fortificant
+        * wealth quintile
+
+Observe that the table includes the four components (coverage,
+consolidation, FFF, effectiveness) of :ref:`effective coverage
+<lsff_2026_effective_coverage_components>`, which is usually the
+quantity the model cares about.
+
+Note that not every possible stratification will apply to every data
+need in a category, and whether we stratify or not depends on what data
+we have available. The following subsections give some additional
+details about the data needs in each category.
+
+Vehicle consumption data
+------------------------
+
+* Different parts of our model apply to different population groups. For
+  example, the pregnancy simulation applies only to pregnant people, the
+  neural tube defects model applies to women and birthing people of
+  reproductive age (WBPRA), and the iron anemia model applies to all
+  ages and sexes. So which population we need data for depends on the
+  fortificant; see the individual :ref:`intervention pages
+  <lsff_2026_interventions>` for more details on which ages and sexes
+  are modeled in each pathway. If we can't find consumption data for the
+  population group we're interested in, we may need to fill in this data
+  based on data about a different population group.
+* When consumption data is stratified by age in the data source, the age
+  groups may not exactly match the age groups used in our model, in
+  which case we may need to do additional processing to align them with
+  our model's age groups.
+* When consumption data is stratified by wealth quintile, our data
+  processing code has the option to compare the quintile values to an
+  overall value for the total population in order to check whether the
+  quintile values are roughly consistent with the total.
+* Some nutrient → outcome pathways use intake data while others do not.
+  Whether intake data is needed depends on whether we use a
+  dose-response model in the pathway or whether we have an effect size
+  that only depends on a binary fortification variable indicating
+  whether a vehicle is fortified or not. See the :ref:`intervention
+  pages <lsff_2026_interventions>` for details about whether a
+  particular pathway requires vehicle intake data.
+
+Partial fortification coverage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As noted when we defined :ref:`effective coverage
+<lsff_2026_effective_coverage_components>` above, effective coverage
+does not capture the fact that people can eat some fortified vehicle and
+some non-fortified vehicle. Since the Vivarium microsimulations model
+individual people, these models can handle this situation directly if
+given the following additional data:
+
+* Full fortification coverage (% of vehicle consumers who consume only
+  fortified vehicle)
+* Any fortification coverage (% of vehicle consumers who consume any
+  fortified vehicle)
+* Partial coverage mean and SD (mean and SD of % of consumed vehicle
+  that is fortified, for those where the vehicle they consume is
+  partially fortified)
+
+Vehicle fortification data
+--------------------------
+
+* While it is theoretically possible for vehicle consolidation
+  (fortifiability) to depend on the fortificant, in practice we
+  generally assume that consolidation is a property of the vehicle
+  itself, independent of the fortificant. Consolidation may, however,
+  depend on wealth quintile if we have data that indicates how much
+  fortifiable food people in different wealth quintiles are eating.
+* We sometimes have data showing that FFV (fortified fraction of
+  vehicle) varies by wealth quintile, which makes sense if people in
+  different quintiles are getting their food from different sources. We
+  could encode this difference by stratifying either consolidation or
+  FFF (fortified fraction of fortifiable) by wealth quintile.
+* In general, FFF may or may not vary by fortificant.
+* Sometimes we have fortificant-specific data for effectiveness,
+  and sometimes we don't. Typically, we will assume that effectiveness
+  is independent of wealth quintile.
+* Nutrient concentration obviously must depend on the fortificant, and
+  it will never depend on wealth quintile.
 
 Raw input data
 ++++++++++++++
 
 Inputs from Gates Foundation
 ----------------------------
+
+The Gates Foundation (GF) gives us a spreadsheet containing data they
+would like us to use in the model. Some of these values we use as-is,
+while some of them we prefer to get from the literature instead, using
+the GF values as a cross-check, and some of them are redundant with GBD
+or are incompatible with our modeling strategy, so we don't use them.
+Here is a table summarizing the data that GF provides.
+
+.. list-table:: Data provided by Gates Foundation, organized by our data strategy
+    :header-rows: 1
+    :widths: 20 30 40
+
+    * - Data strategy
+      - Data values
+      - Notes
+    * - Typically use GF values
+      - * consolidation and compliance in 2026
+        * consolidation and compliance in 2035
+        * target nutrient concentrations for salt and bouillon
+      - * The consolidation and compliance values for 2035 and the
+          target nutrient concentrations are part of the intervention
+          definition, so we always take these from GF.
+        * We can sometimes find current consolidation and compliance
+          values in the literature. In this case, we can cross-check
+          what we find against the GF values, and we may prefer the
+          literature values in some cases.
+        * The consolidation and compliance values from GF depend only on
+          the location and vehicle, not the nutrient. However, in some
+          cases it may be better to use nutrient-specific values,
+          particularly for current estimates.
+        * These are all national estimates, not varying by subnational
+          location.
+        * None of these values are stratified by wealth quintile in the
+          GF spreadsheet. If we have microdata available for a location
+          (e.g., HCES in :ref:`India <lsff_2026_india_data>`), we may
+          use it to stratify the GF data by wealth quintile (e.g., we
+          multiply India consolidation by the proportion of vehicle
+          purchased in each quintile to stratify by wealth, using the
+          assumption that the consolidation numbers apply only to
+          purchased vehicles).
+    * - Typically use literature values
+      - * coverage (same in baseline and intervention)
+        * intake per-capita in g/day (mean only)
+      - * The consumption data from GF often come from literature or
+          data sources that we can obtain ourselves, so we prefer to do
+          our own extraction rather than relying on their numbers.
+        * Depending on the location and vehicle, GF may give us numbers
+          stratified by wealth quintile and/or subnational location, or
+          they may give us a single national number.
+        * For intake per capita, GF only provides a point estimate, so
+          we still need to get SDs from the literature even if we want
+          to use the GF numbers.
+    * - Not used
+      - * consolidation and compliance in 2031
+        * fraction of population with micronutrient deficiency (iron,
+          folate, vitamin A, zinc)
+        * fraction of population with inadequate micronutrient intake
+          (iron, folate, vitamin A, zinc)
+      - * GF gives us projected consolidation and compliance values for
+          2031, but these are unused because they are only asking us to
+          model the intervention in 2035.
+        * Depending on the nutrient, the prevalence of micronutrient
+          deficiencies is either redundant with GBD data or is
+          incompatible with how GBD models the risk factor, so we are
+          currently not using these data.
+        * Our models do not take the prevalence of inadequate intake as
+          an input, so these values are currently unused. However, we
+          could potentially use the GF numbers as a validation check in
+          some cases.
+        * The numbers from GF are sometimes stratified by subnational
+          location or wealth quintile and sometimes not.
 
 Country-specific data
 ---------------------
