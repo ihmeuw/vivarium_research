@@ -53,7 +53,7 @@ fortification in our model.
   * - Neural tube defects
     - Reduces birth prevalence
     - Yes
-    - Mdiated through RBC folate
+    - Mediated through RBC folate
   * - Hemoglobin concentration
     - Increases population mean
     - Yes, in Ethiopia only
