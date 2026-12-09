@@ -412,7 +412,7 @@ calculations.
       - Units are total births (live or still) per person-year
     * - ASFR
       - Age-specific fertility rate
-      - get_covariate_estimates: coviarate_id=13
+      - get_covariate_estimates: covariate_id=13
       - Assume lognormal distribution of uncertainty. Units in GBD are
         live births per person, or equivalently, per person-year.
     * - SBR
