@@ -307,7 +307,7 @@ picked between the logical bounds (0 and the YLDs for 500mL-1L).
 Data table
 ++++++++++
 
-The following table shows the data needed from GBD for these
+The following table shows the data needed from GBD and elsewhere for these
 calculations.
 
 .. note::

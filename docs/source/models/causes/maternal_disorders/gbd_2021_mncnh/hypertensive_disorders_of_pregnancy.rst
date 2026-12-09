@@ -332,14 +332,94 @@ represent decision probabilities rather than rates per unit time.
 Probabilities
 +++++++++++++
 
+Due to our modeling strategy of nesting all hypertensive disorders of pregnancy within gestational hypertension, the incidence risk of gestational hypertension is calculated as follows:
+
+.. math::
+
+    \begin{aligned}
+    \text{ir\_gestational\_hypertension} &= \frac{\text{hypertensive disorders of pregnancy cases}}{\text{births}} \\
+        &= \frac{\text{hypertensive disorders of pregnancy cases} \div \text{person-time}}
+            {\text{births} \div \text{person-time}} \\
+        &= \frac{\text{incidence\_c369}}{\text{birth\_rate}}
+    \end{aligned}
+
+In the initial version of this model, we will use a dummy value of 0.5 for ir_pre_eclampsia,
+ir_severe_pre_eclampsia, and ir_eclampsia.
+
+In the initial version, we will set
+
+.. math::
+  \text{cfr\_gestational\_hypertension} = \\
+  \text{cfr\_non\_severe\_pre\_eclampsia} = \\
+  \text{cfr\_severe\_pre\_eclampsia} = \\
+  \text{cfr\_eclampsia} = \\
+  \frac{\text{csmr\_c369}}{\text{incidence\_c369}}
+
 .. todo::
-  This section.
+  Replace these dummy values for incidence, and inform differential mortality with data.
 
 Data Tables
 +++++++++++
 
-.. todo::
-  This section.
+The following table shows the data needed from GBD and elsewhere for these
+calculations.
+
+.. note::
+
+    All quantities pulled from GBD in the following table are for a
+    specific year, sex, age group, and location unless otherwise noted
+    (e.g., SBR). Our simulation only includes pregnant women of
+    reproductive age, so the sex will always be female. However, even
+    though all of our simulants will be pregnant, we still pull each
+    quantity for *all* females in a given year, age group, and location,
+    because this is the default behavior of GBD. Since we are using the
+    same total population in all the denominators, the person-time will
+    cancel out in the above calculations to give us the probabilities we
+    want.
+
+.. list-table:: Data values and sources
+    :header-rows: 1
+
+    * - Variable
+      - Definition
+      - Value or source
+      - Note
+    * - incidence_c369
+      - incidence rate of hypertensive disorders of pregnancy
+      - como
+      - Use the :ref:`total population incidence rate <total population
+        incidence rate>` directly from GBD and do not rescale this
+        parameter to susceptible-population incidence rate using
+        condition prevalence. Total population person-time is used in
+        the denominator in order to cancel out with the person-time in
+        the denominators of birth_rate and csmr_c369.
+    * - csmr_c369
+      - hypertensive disorders of pregnancy cause-specific mortality rate
+      - deaths_c369 / population
+      - Note that deaths / (average population for year) = deaths / person-time
+    * - deaths_c369
+      - count of deaths due to hypertensive disorders of pregnancy
+      - codcorrect
+      -
+    * - population
+      - average population in a given year
+      - get_population
+      - Specific to age/sex/location/year demographic group. Numerically
+        equal to person-time for the year.
+    * - birth_rate
+      - birth rate (live or still)
+      - (1 + SBR) ASFR
+      - Units are total births (live or still) per person-year
+    * - ASFR
+      - Age-specific fertility rate
+      - get_covariate_estimates: coviarate_id=13
+      - Assume lognormal distribution of uncertainty. Units in GBD are
+        live births per person, or equivalently, per person-year.
+    * - SBR
+      - Stillbirth to live birth ratio
+      - get_covariate_estimates: covariate_id=2267
+      - Parameter is not age specific and has no draw-level uncertainty.
+        Use mean_value as location-specific point parameter.
 
 Validation Criteria
 +++++++++++++++++++
@@ -347,6 +427,10 @@ Validation Criteria
 Pre-simulation data checks:
 
 * All transition probabilities are between 0 and 1.
+* ir_non_severe_pre_eclampsia, ir_severe_pre_eclampsia, and ir_eclampsia are 0.5.
+
+.. todo::
+  Update when dummy values are replaced.
 
 .. todo::
   For any literature values that get saved in the artifact, we will want to check that the mean and uncertainty (confidence interval, standard error, etc.) match extracted values,
@@ -357,10 +441,14 @@ From observed outputs:
 * The simulation's incidence risk (cases divided by pregnancies) of *any* level of hypertensive disorders of pregnancy
   should be approximately equal to the GBD 2023 incidence risk of the hypertensive disorders of pregnancy cause (incidence rate divided by pregnancy incidence rate), for each age group and draw.
 * The simulation's mortality risk (hypertensive disorders of pregnancy deaths divided by pregnancies) should be approximately equal to GBD 2023 hypertensive disorder mortality risk per pregnancy (CSMR divided by pregnancy incidence rate), for each age group and draw.
+* The simulation's incidence risk (cases divided by pregnancies) of each severity level of hypertensive disorders of pregnancy should be approximately half (0.5) of the incidence risk of the previous level, for each age group and draw.
+
+.. todo::
+  Update when dummy values are replaced.
 
 .. todo::
   We will want to validate that the ratios between the different severity levels match ratios we extract (if we extract ratios), or more generally that our data on severity split is respected by the simulation.
-  We will do this for both incidence and mortality.
+  We will do this for both incidence and mortality, once real data are being used.
 
 Limitations
 -----------
