@@ -493,6 +493,10 @@ Here is a table summarizing the data that GF provides.
 Country-specific data
 ---------------------
 
+Each country has its own ideosyncratic data sources, so our strategy for
+which data to get where varies by location. We describe the data
+strategy for each location on its own page, listed below.
+
 .. toctree::
     :maxdepth: 1
     :glob:
