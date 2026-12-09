@@ -65,11 +65,13 @@ vehicle
   vitamins and minerals to a population.
 
 fortifiable vehicle
-  The share of a vehicle for which it is feasible to add fortificants.
-  This usually means the share of the vehicle that is industrially
-  produced. For double fortified salt, this indicates the share of the
-  iodized salt industry that is amenable to fortifying with iron or
-  folic acid in addition to iodine.
+  The subset of a vehicle for which it is feasible to add fortificants.
+  This is usually the subset of the vehicle that is industrially
+  produced, since fortification is usually feasible at any industrial
+  production facility. For double fortified salt in particular, not all
+  industrial production facilities are expected to be able to fortify
+  with iron or folic acid (in addition to iodine), so the fortifiable
+  salt is a proper subset even of the industrially produced salt.
 
 Intervention pathways
 ---------------------
@@ -106,11 +108,11 @@ effective coverage
     micronutrients it contains will be bioavailable at the intended
     level, so that effective coverage measures the potential of
     fortification to impact population health.
-  * *Intervention coverage* is usally defined as the fraction of people
-    receiving an intervention among those who need it. By contrast, the
-    denominator of *effective coverage* is the whole population---that
-    is, a person can contribute to the effective coverage of
-    fortification whether or not they have a micronutrient deficiency.
+  * *Intervention coverage* is usually defined as the fraction of people
+    receiving an intervention among those who need it. "Those who need
+    it" is not as obvious for food fortification as for other
+    interventions we have modeled. We define the denominator of
+    effective coverage as the whole population.
   * Effective coverage as defined here may not fully capture all the
     details necessary to specify the level of fortification in a
     population. In particular, it does not capture the fact that a
