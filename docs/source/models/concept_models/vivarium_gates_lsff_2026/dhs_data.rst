@@ -55,13 +55,13 @@ Wealth quintile probabilities
 We calculate the share of people in each wealth quintile, stratified by
 pregnancy status, sex and age group.
 
-These probabilities do three jobs:
+These probabilities do two jobs:
 
-- **Splitting the GBD population by wealth quintile.** In the NTD model, the
-  resulting population counts serve as weights. They average vehicle
-  consumption and fortification coverage across age groups within each
-  quintile.
-- **Assigning each simulant a wealth quintile** in the pregnancy sim.
+- **Distributing the population across wealth quintiles.** In the
+  population-level models (NTD and non-pregnant anemia), the GBD population
+  is multiplied by these probabilities to get population counts by quintile.
+  In the pregnancy microsimulation, each simulant is randomly assigned a
+  quintile using the same probabilities.
 - **Stratifying GBD values by wealth quintile.** This covers hemoglobin (mean
   and SD) in the pregnancy sim and the non-pregnant anemia model. It also
   covers maternal disorders incidence and maternal hemorrhage incidence in
@@ -85,7 +85,16 @@ group. We make three assumptions about age groups:
 
 We use the 2011 WHO altitude adjustment for all countries. The Nigeria
 2023–2024 survey also has values using the 2024 WHO adjustment, but we don't
-use them.
+use them. We do this so that all three countries use the same adjustment,
+since the older surveys predate the 2024 guidelines and don't include the
+new-guideline variables.
+
+.. note::
+
+  GBD 2023 has updated to the new guidelines for altitude adjustment. GBD
+  has never used a smoking adjustment, which is part of both old and new WHO
+  guidelines; however, smoking is extremely uncommon among pregnant people in
+  all three countries, so this is not a major issue.
 
 These disparities are used by the pregnancy sim and the non-pregnant anemia
 model.
@@ -95,8 +104,10 @@ model.
 Maternal disorders incidence disparities
 ++++++++++++++++++++++++++++++++++++++++
 
-The method for calculating maternal disorders incidence disparities differs
-by country.
+These disparities are used in the pregnancy sim, which models the effects of
+iron fortification. We don't model iron fortification in Ethiopia, so we only
+calculate them for Nigeria and India. The method differs between the two
+countries.
 
 - **Nigeria:** maternal deaths come from the sibling survival module. Women
   aged 15–49 are asked about each of their siblings, including whether they
@@ -118,6 +129,14 @@ Birth weight disparities
 
 We calculate weighted mean birth weight, stratified by wealth quintile. It is
 used as a multiplier in the child sim (maternal characteristics component).
+
+.. note::
+
+  Birth weight is only recorded for babies who were weighed at birth, which
+  mostly happens in health facilities. Coverage is lower in the lower wealth
+  quintiles, so their estimates rely more on facility births, which may not
+  be typical of the quintile. We reviewed the results and judged them
+  reasonable to use, but they should be treated with caution.
 
 .. _lsff_2026_dhs_fertility_disparities:
 
