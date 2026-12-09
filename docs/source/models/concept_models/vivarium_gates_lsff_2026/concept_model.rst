@@ -236,7 +236,7 @@ A **fortificant scenario** for the LSFF model is described by a 5-tuple:
 The following table contains one bulleted entry for each fortificant
 scenario we will model for the fortification intervention. It lists the
 concentration of each fortificant (added nutrient) in each vehicle by
-location, in units of micrograms per gram (µg/g), or equivaently, parts
+location, in units of micrograms per gram (µg/g), or equivalently, parts
 per million (ppm). The corresponding coverage and effectiveness values
 for the various scenarios will be defined in separate data files. The
 table is organized by nutrient so that we can easily see how many
@@ -493,7 +493,7 @@ Here is a table summarizing the data that GF provides.
 Country-specific data
 ---------------------
 
-Each country has its own ideosyncratic data sources, so our strategy for
+Each country has its own idiosyncratic data sources, so our strategy for
 which data to get where varies by location. We describe the data
 strategy for each location on its own page, listed below.
 
