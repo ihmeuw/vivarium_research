@@ -248,7 +248,7 @@ The rules by which components are triggered is as follows:
 
 * All simulant dyads pass through the pregnancy component.
 * If the broad pregnancy outcome from the pregnancy component was a live or stillbirth (NOT abortion/miscarriage/ectopic pregnancy),
-  the dyad goes through the intrapartum component.
+  the dyad goes through the intrapartum component (regardless of whether the parent has been selected for mortality from pregnancy-component maternal disorders).
 * If the birth outcome from the intrapartum component is a live birth,
   the dyad goes through the neonatal component.
 * If the birth parent did not die from maternal disorders (antepartum or intrapartum),
@@ -316,7 +316,7 @@ Pregnancy component
         * Later pregnancy ANC attendance
         * ANC attendance category
       - 
-    * - :ref:`Antepartum maternal disorders module <2024_vivarium_mncnh_portfolio_antepartum_maternal_disorders_module>`
+    * - :ref:`Pregnancy component maternal disorders module <2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module>`
       - * Broad pregnancy outcome
         * Maternal age at end of pregnancy
       - * Abortion/miscarriage/ectopic pregnancy maternal disorders YLDs

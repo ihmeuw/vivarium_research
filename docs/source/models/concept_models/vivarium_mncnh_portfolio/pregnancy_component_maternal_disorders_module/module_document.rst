@@ -29,11 +29,11 @@
   https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#sections
   And then add it to the list of decorators above.
 
-.. _2024_vivarium_mncnh_portfolio_antepartum_maternal_disorders_module:
+.. _2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module:
 
-======================================
-Antepartum maternal disorders module
-======================================
+=============================================
+Pregnancy-component maternal disorders module
+=============================================
 
 .. contents::
   :local:
