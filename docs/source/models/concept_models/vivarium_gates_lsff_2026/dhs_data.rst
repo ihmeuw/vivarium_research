@@ -1,0 +1,133 @@
+.. _lsff_2026_dhs_data:
+
+==========================================
+Demographic and Health Surveys (DHS) data
+==========================================
+
+.. contents::
+  :local:
+
+Overview
+++++++++
+
+The Demographic and Health Surveys (DHS) Program has run nationally
+representative household surveys in low- and middle-income countries since
+the mid-1980s, with standardized questionnaires across countries and years.
+The surveys interview women of reproductive age (15–49) and collect
+information on all household members. Core topics such as fertility, maternal
+and child health, and nutrition appear in every round. Other modules vary by
+round, including biomarkers such as hemoglobin and maternal mortality. Each
+household gets a wealth index built from its assets and living conditions,
+which lets outcomes be broken out by wealth quintile.
+
+We use DHS to get wealth-stratified outcomes, working from microdata whenever
+possible. These outcomes capture how hemoglobin, maternal outcomes, birth
+weight and fertility differ across wealth quintiles. We apply those
+differences to GBD values in the models.
+
+Surveys used
+------------
+
+- **India 2015–2016 microdata.** The 2019–2021 survey would have been heavily
+  affected by COVID, and the 2023–2024 microdata is not yet available.
+- **Nigeria 2023–2024 microdata.**
+- **Ethiopia 2016 microdata.** None of the more recent surveys include
+  hemoglobin data.
+- **Exception:** fertility disparities (NTD model) use the published reports
+  from India 2019–2021, Nigeria 2018 and Ethiopia 2016. See
+  :ref:`lsff_2026_dhs_fertility_disparities`.
+
+.. note::
+
+  Would it be useful to use different survey years based on availability of
+  data? If two survey years have different variables available, we could use
+  both surveys. This could also help with making sure we use the most recent
+  data where appropriate (instead of being limited by variable
+  availability).
+
+.. _lsff_2026_dhs_wealth_quintile_probabilities:
+
+Wealth quintile probabilities
++++++++++++++++++++++++++++++
+
+We calculate the share of people in each wealth quintile, stratified by
+pregnancy status, sex and age group.
+
+These probabilities do three jobs:
+
+- **Splitting the GBD population by wealth quintile.** In the NTD model, the
+  resulting population counts serve as weights. They average vehicle
+  consumption and fortification coverage across age groups within each
+  quintile.
+- **Assigning each simulant a wealth quintile** in the pregnancy sim.
+- **Stratifying GBD values by wealth quintile.** This covers hemoglobin (mean
+  and SD) in the pregnancy sim and the non-pregnant anemia model. It also
+  covers maternal disorders incidence and maternal hemorrhage incidence in
+  the pregnancy sim. The DHS disparities set the pattern across quintiles.
+  The wealth quintile probabilities then rescale that pattern so the average
+  across quintiles still matches GBD.
+
+.. _lsff_2026_dhs_hemoglobin_disparities:
+
+Hemoglobin disparities
+++++++++++++++++++++++
+
+We calculate altitude-adjusted hemoglobin level (weighted mean and standard
+deviation), stratified by wealth quintile, pregnancy status, sex and age
+group. We make three assumptions about age groups:
+
+- Ages 0–5 come from child hemoglobin.
+- Ages 15+ come from women. Men 15+ are assumed to be the same as
+  non-pregnant women.
+- Ages 5–15 are a 50/50 average of the child and adult values.
+
+We use the 2011 WHO altitude adjustment for all countries. The Nigeria
+2023–2024 survey also has values using the 2024 WHO adjustment, but we don't
+use them.
+
+These disparities are used by the pregnancy sim and the non-pregnant anemia
+model.
+
+.. _lsff_2026_dhs_maternal_disorders_disparities:
+
+Maternal disorders incidence disparities
+++++++++++++++++++++++++++++++++++++++++
+
+The method for calculating maternal disorders incidence disparities differs
+by country.
+
+- **Nigeria:** maternal deaths come from the sibling survival module. Women
+  aged 15–49 are asked about each of their siblings, including whether they
+  are alive and, for sisters who died, whether the death happened while
+  pregnant, during delivery or within 6 weeks after delivery.
+- **India:** maternal deaths come from the household questionnaire, which
+  asks about household members who died recently and whether a death
+  happened during pregnancy or childbirth.
+
+In both cases we calculate the maternal mortality ratio (maternal mortality
+rate divided by general fertility rate), stratified by wealth quintile. It is
+used as a relative multiplier on GBD maternal disorders incidence and
+maternal hemorrhage incidence in the pregnancy sim.
+
+.. _lsff_2026_dhs_birth_weight_disparities:
+
+Birth weight disparities
+++++++++++++++++++++++++
+
+We calculate weighted mean birth weight, stratified by wealth quintile. It is
+used as a multiplier in the child sim (maternal characteristics component).
+
+.. _lsff_2026_dhs_fertility_disparities:
+
+Fertility disparities (not microdata)
++++++++++++++++++++++++++++++++++++++
+
+For these disparities we use published reports instead of microdata.
+Specifically, we use the perinatal mortality table in the DHS reports to
+calculate births and stillbirths by wealth quintile. The NTD model uses these
+values to split total births and stillbirths (from GBD) across wealth
+quintiles.
+
+.. todo::
+
+  Should we recalculate these values from microdata in the data_prep folder?

@@ -485,6 +485,17 @@ Here is a table summarizing the data that GF provides.
         * The numbers from GF are sometimes stratified by subnational
           location or wealth quintile and sometimes not.
 
+Demographic and Health Surveys (DHS)
+------------------------------------
+
+We use DHS to stratify outcomes by wealth quintile and to get wealth quintile
+probabilities.
+
+.. toctree::
+    :maxdepth: 1
+
+    dhs_data
+
 Country-specific data
 ---------------------
 
