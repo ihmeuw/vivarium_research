@@ -442,6 +442,7 @@ From observed outputs:
   should be approximately equal to the GBD 2023 incidence risk of the hypertensive disorders of pregnancy cause (incidence rate divided by pregnancy incidence rate), for each age group and draw.
 * The simulation's mortality risk (hypertensive disorders of pregnancy deaths divided by pregnancies) should be approximately equal to GBD 2023 hypertensive disorder mortality risk per pregnancy (CSMR divided by pregnancy incidence rate), for each age group and draw.
 * The simulation's incidence risk (cases divided by pregnancies) of each severity level of hypertensive disorders of pregnancy should be approximately half (0.5) of the incidence risk of the previous level, for each age group and draw.
+* The simulation's case fatality risk (deaths divided by pregnancies) of each severity level of hypertensive disorders of pregnancy should be approximately half (0.5) of the case fatality risk of the previous level, for each age group and draw.
 
 .. todo::
   Update when dummy values are replaced.

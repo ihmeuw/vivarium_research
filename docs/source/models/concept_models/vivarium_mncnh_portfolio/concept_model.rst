@@ -3318,6 +3318,15 @@ Default stratifications to all observers should include scenario and input draw.
       * Confirm PPH mortality is only among simulants with 1L+ blood loss 
     - Looks good!
     -  `PPH split at 300mL V&V notebooks <https://github.com/ihmeuw/vivarium_gates_mncnh/tree/cbf64cd16fec5acb66a27fa879aea891e1494542/tests/model_notebooks>`__
+  * - :code:`hypertensive_disorders_of_pregnancy_dummy`
+    - Hypertensive disorders of pregnancy cause model (dummy values)
+    - Summary of `new criteria <https://github.com/ihmeuw/vivarium_research/pull/1989/changes#diff-3a5d7fff5686683fc6ef84ab73305c65d902209dde3a5f6eae3be3768ce83812R424-R451>`__:
+      
+      * Confirm incidence risk of hypertensive disorders of pregnancy (overall) matches GBD
+      * Confirm case fatality risk for hypertensive disorders of pregnancy (overall) matches GBD
+      * Confirm dummy values for incidence risk are set as expected
+    - 
+    - 
 
 .. _facility choice code:
   https://github.com/ihmeuw/vivarium_research_mncnh_portfolio/tree/main/facility_choice
