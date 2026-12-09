@@ -30,9 +30,9 @@
 
 .. _2026_concept_model_vivarium_gates_lsff:
 
-====================================================
-Vivarium Gates Large Scale Food Fortification (2026)
-====================================================
+=====================================
+Large Scale Food Fortification (2026)
+=====================================
 
 .. contents::
   :local:
