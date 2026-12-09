@@ -67,9 +67,9 @@ Neural tube defects via RBC folate
 ----------------------------------
 
 It has been found that incidence of NTDs is associated with red blood
-cell (RBC) folate levels (but not significantly associated with serum
-folate). We model the effect of folic acid fortification on NTDs as
-entirely mediated through RBC folate, using the effect size measured in
+cell (RBC) folate levels (but is not as well predicted by serum folate).
+We model the effect of folic acid fortification on NTDs as entirely
+mediated through RBC folate, using the effect size measured in
 [Crider-2014]_.
 
 .. todo::
@@ -77,7 +77,9 @@ entirely mediated through RBC folate, using the effect size measured in
     them from here, similar to how the :ref:`IV iron page for MNCNH
     <intervention_iv_iron_antenatal_mncnh>` links to the
     :ref:`Hemoglobin risk effects page <2023_hemoglobin_effects>` for
-    birth weight and gestational age, for example. These pages could  just be labeled "folate deficiency" and include exposure and effects for serum folate as well, which is needed for the anemia model below.
+    birth weight and gestational age, for example. These pages could
+    just be labeled "blood folate" and include exposure and effects for
+    serum folate as well, which is needed for the anemia model below.
 
 Population for NTD model
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -164,7 +166,8 @@ was derived.
   * - Non-pregnant women and birthing people of reproductive age
     - :math:`\varepsilon = 0.43` (elasticity of RBC folate concentration
       with respect to total folate intake)
-    - None modeled
+    - None modeled, but a plausible range is 0.40-0.46 if we decide to
+      add uncertainty later
     -
 
 Data needs specific to NTD model
