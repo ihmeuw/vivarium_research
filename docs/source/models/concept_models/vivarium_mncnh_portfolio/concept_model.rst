@@ -316,7 +316,7 @@ Pregnancy component
         * Later pregnancy ANC attendance
         * ANC attendance category
       - 
-    * - :ref:`Pregnancy component maternal disorders module <2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module>`
+    * - :ref:`Pregnancy-component maternal disorders module <2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module>`
       - * Broad pregnancy outcome
         * Maternal age at end of pregnancy
       - * Abortion/miscarriage/ectopic pregnancy maternal disorders YLDs
