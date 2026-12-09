@@ -77,7 +77,7 @@ entirely mediated through RBC folate, using the effect size measured in
     them from here, similar to how the :ref:`IV iron page for MNCNH
     <intervention_iv_iron_antenatal_mncnh>` links to the
     :ref:`Hemoglobin risk effects page <2023_hemoglobin_effects>` for
-    birth weight and gestational age, for example. These pages could  just be labeled "folate deficienty" and include exposure and effects for serum folate as well, which is needed for the anemia model below.
+    birth weight and gestational age, for example. These pages could  just be labeled "folate deficiency" and include exposure and effects for serum folate as well, which is needed for the anemia model below.
 
 Population for NTD model
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -132,9 +132,9 @@ respect to :math:`F`. With this model, if :math:`F` changes by a fixed
 ratio, say :math:`F_1/F_0`, then :math:`\text{RBC}` also changes by a
 fixed ratio, namely :math:`(F_1/F_0)^\varepsilon`. Equivalently, an
 infinitesimal change of :math:`X\%` in :math:`F` leads to an
-infinitessimal change of :math:`\varepsilon \cdot X\%` in
+infinitesimal change of :math:`\varepsilon \cdot X\%` in
 :math:`\text{RBC}` (where :math:`X = 100 \cdot dF/F`). Thus, the
-elasticity :math:`\varepsilon` quantifies the dose-repsponse
+elasticity :math:`\varepsilon` quantifies the dose-response
 relationship of :math:`F` on :math:`\text{RBC}`, so :math:`\varepsilon`
 is the effect size of the model.
 
