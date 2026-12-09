@@ -12,13 +12,15 @@ Overview
 
 The Demographic and Health Surveys (DHS) Program has run nationally
 representative household surveys in low- and middle-income countries since
-the mid-1980s, with standardized questionnaires across countries and years.
-The surveys interview women of reproductive age (15–49) and collect
-information on all household members. Core topics such as fertility, maternal
-and child health, and nutrition appear in every round. Other modules vary by
-round, including biomarkers such as hemoglobin and maternal mortality. Each
-household gets a wealth index built from its assets and living conditions,
-which lets outcomes be broken out by wealth quintile.
+the mid-1980s, with standardized questionnaires across countries and years
+[DHS-Program-Description]_ [DHS-Survey-Types]_. The surveys interview women of
+reproductive age (15–49) and collect information on all household members
+[DHS-Program-Description]_. Core topics such as fertility, maternal and child
+health, and nutrition appear in every round [DHS-Program-Description]_. Some
+data, such as hemoglobin measurements and maternal deaths, are not collected
+in every survey round [DHS-Program-Description]_. Each household gets a
+wealth index built from its assets and living conditions, which lets outcomes
+be broken out by wealth quintile [DHS-Wealth-Index]_.
 
 We use DHS to get wealth-stratified outcomes, working from microdata whenever
 possible. These outcomes capture how hemoglobin, maternal outcomes, birth
@@ -131,3 +133,15 @@ quintiles.
 .. todo::
 
   Should we recalculate these values from microdata in the data_prep folder?
+
+References
+++++++++++
+
+.. [DHS-Program-Description]
+  The DHS Program. Guide to DHS Statistics: Description of the Demographic
+  and Health Surveys Program.
+  `<https://dhsprogram.com/data/Guide-to-DHS-Statistics/index.htm#t=Description_of_The_Demographic_and_Health_Surveys_Program.htm>`_
+
+.. [DHS-Survey-Types]
+  The DHS Program. Demographic and Health Surveys (DHS).
+  `<https://dhsprogram.com/methodology/Survey-Types/DHS.cfm>`_
