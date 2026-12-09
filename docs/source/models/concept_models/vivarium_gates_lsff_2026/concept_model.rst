@@ -330,15 +330,18 @@ by.
       - * fortificant
         * wealth quintile
 
+Note that not every possible stratification will apply to every data
+need in a category, and whether we stratify or not depends on what data
+we have available. The subsections below give some additional details
+about the data needs in each category.
+
 Observe that the table includes the four components (coverage,
 consolidation, FFF, effectiveness) of :ref:`effective coverage
 <lsff_2026_effective_coverage_components>`, which is usually the
-quantity the model cares about.
-
-Note that not every possible stratification will apply to every data
-need in a category, and whether we stratify or not depends on what data
-we have available. The following subsections give some additional
-details about the data needs in each category.
+quantity the model cares about. In addition to calculating effective
+coverage from the quantities in the table, the parts of the model
+implemented as microsimulations can also use "`partial fortification
+coverage`_" data, described below.
 
 Vehicle consumption data
 ------------------------
