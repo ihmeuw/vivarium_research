@@ -19,8 +19,8 @@ reproductive age (15–49) and collect information on all household members
 health, and nutrition appear in every round [DHS-Program-Description]_. Some
 data, such as hemoglobin measurements and maternal deaths, are not collected
 in every survey round [DHS-Program-Description]_. Each household gets a
-wealth index built from its assets and living conditions, which lets outcomes
-be broken out by wealth quintile [DHS-Wealth-Index]_.
+wealth index built from its assets and living conditions, which we can use
+to stratify outcomes by wealth quintile [DHS-Wealth-Index]_.
 
 We use DHS to get wealth-stratified outcomes, working from microdata whenever
 possible. These outcomes capture how hemoglobin, maternal outcomes, birth
