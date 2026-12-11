@@ -80,7 +80,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
    studies (particularly for those studies that use modeled as opposed 
    to empirically observed costs) and ensure that we do not have duplicate 
    entries for the same cost category value (e.g., multiple included studies
-   might independtly report product cost from a single source such as the UNICEF
+   might independently report product cost from a single source such as the UNICEF
    Supply Catalog). This step is also important for tracking how each raw extracted
    estimate needs to be translated into a standardized format of cost per individual
    treated (more on this in the next step).
