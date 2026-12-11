@@ -307,6 +307,14 @@ To deal with the above two issues, we will
 * Have a single timestep that handles mortality from all the maternal
   disorders subcauses together
 
+We exclude abortion/miscarriage/ectopic pregnancy maternal disorders
+from this section.
+As documented in the concept model, both incidence and mortality for this cause
+are applied in the pregnancy component, to pregnancies that end in abortion/miscarriage/ectopic pregnancy,
+which are ineligible for all other maternal disorders subcauses.
+Therefore, the ordering here does not matter; in practice, abortion/miscarriage/ectopic pregnancy maternal disorders are
+applied in full (including mortality) before incidence of any other maternal disorders subcauses.
+
 More details are in the following two subsections.
 
 Subcause ordering
@@ -330,6 +338,9 @@ relationships. The specified order is:
 The current plan is to have a separate "incidence timestep" for each of the
 modeled subcauses, ordered as above, and the simulation will decide
 which simulants experience each subcause on the corresponding timestep.
+
+Note that the incidence of hypertensive disorders of pregnancy is handled in the pregnancy-component maternal disorders module,
+while incidence of the other maternal disorders subcauses is handled in the maternal disorders module.
 
 Note that the residual maternal disorders cause includes a subcause of 
 "late maternal deaths." Therefore, it is possible in reality that an

@@ -44,7 +44,7 @@ Pregnancy-component maternal disorders module
 
 This module represents
 the :ref:`abortion/miscarriage/ectopic pregnancy maternal disorders model <2021_cause_abortion_miscarriage_ectopic_pregnancy_causes_mncnh>`
-and the :ref:`hypertensive disorders of pregnancy model <2023_cause_hypertensive_disorders_of_pregnancy_mncnh>`,
+and the **incidence part** of the :ref:`hypertensive disorders of pregnancy model <2023_cause_hypertensive_disorders_of_pregnancy_mncnh>`,
 which are applied during the pregnancy component,
 unlike the rest of the maternal disorders which are applied in the intrapartum component.
 
@@ -57,6 +57,9 @@ and the :ref:`Hypertensive disorders of pregnancy model document <2023_cause_hyp
 This document also contains a list of model assumptions and limitations as well as verification and validation criteria.
 
 **Abortion/miscarriage/ectopic pregnancy maternal disorders should only be applied to pregnancies that end in abortion/miscarriage/ectopic pregnancy.**
+
+**Hypertensive disorders of pregnancy should only be applied to pregnancies that end in live birth or stillbirth,
+and only the incidence part of the model should be applied.**
 
 The inputs and outputs for this module are summarized in the tables below.
 
@@ -93,8 +96,5 @@ The inputs and outputs for this module are summarized in the tables below.
     -
   * - Hypertensive disorders of pregnancy most severe category
     - Categorical (gestational hypertension/non-severe pre-eclampsia/severe pre-eclampsia/eclampsia)
-    -
-  * - Hypertensive disorders of pregnancy death
-    - Binary (yes/no)
     -
 
