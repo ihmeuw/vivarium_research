@@ -120,7 +120,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
        of a regression analysis conducted by modelers). While we want to
        maximize the amount of primary, observed data in our meta-regressions,
        it is helpful to include modeled costs too, given limited data
-       availability. We therefore include an ``modeled_vs_observed`` column in
+       availability. We therefore include a ``modeled_vs_observed`` column in
        the input dataset. It has not yet been determined how we will use this
        column. With MMS, we tested several methods: model fit did not improve
        (and even worsened) when filtering to observed costs only, and using the
