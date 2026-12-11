@@ -49,7 +49,7 @@ This document describes what happens to cost estimates after they have been
 extracted from the literature: how they are standardized into comparable units,
 how they are pooled into a single estimate per intervention, and how that estimate
 becomes a cost that can be integrated into the
-:ref:`MNCNH Portfolio simulation <2024_concept_model_vivarium_mncnh_portfolio>`
+:ref:`MNCNH Portfolio simulation <2024_concept_model_vivarium_mncnh_portfolio>`.
 The companion document,
 :ref:`MNCNH Portfolio Costing Literature Review <costing_lit_review_vivarium_mncnh_portfolio>`,
 covers the search strategy, the cost taxonomy, and the extraction sheet. We suggest you read 
