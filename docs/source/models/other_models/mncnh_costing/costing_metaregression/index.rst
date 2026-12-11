@@ -141,7 +141,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
         column. These other potential stratifications may include facility type (e.g., NGO-run vs.
         government-run) and rurality.
 
-   vii. Once the data have been processed, save them as a CSV in
+   vi. Once the data have been processed, save them as a CSV in
         ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt``.
         This can be done from the command line (e.g., download and save the CSV
         to your homes directory on the cluster, then use ``mv`` to move it to
