@@ -51,11 +51,16 @@ There is no specific decision tree diagram for this module. Rather, the overall 
 
 * :ref:`Overall maternal disorders <2021_cause_maternal_disorders_mncnh>` and the following subcauses:
 
-  * Maternal hypertensive disorders
+  * :ref:`Hypertensive disorders of pregnancy <2023_cause_hypertensive_disorders_of_pregnancy_mncnh>`
   * :ref:`Obstructed Labor <2021_cause_obstructed_labor_mncnh>`
   * :ref:`Postpartum Hemorrhage <2023_cause_postpartum_hemorrhage_mncnh>`
   * :ref:`Maternal Sepsis <2021_cause_maternal_sepsis_mncnh>`
   * :ref:`Residual maternal disorders <2021_cause_residual_maternal_disorders_mncnh>`
+
+.. note::
+
+  **Only** the mortality part of the hypertensive disorders of pregnancy model should be applied in this module.
+  The incidence part was previously applied in the :ref:`pregnancy-component maternal disorders module <2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module>`.
 
 .. note::
 
@@ -99,7 +104,7 @@ There are specific variables that will affect these cause models, summarized in 
 2.4: Module Outputs
 -----------------------
 
-Incidence, mortality, YLDs, and YLLs due to cause-specific maternal disorders.
+Incidence (for causes other than hypertensive disorders of pregnancy), mortality, YLDs, and YLLs due to cause-specific maternal disorders.
 
 3.0 Assumptions and limitations
 ++++++++++++++++++++++++++++++++
