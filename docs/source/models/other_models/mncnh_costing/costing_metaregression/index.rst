@@ -101,7 +101,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
        not report total cost by category, but instead report a total cost and
        tell us which categories were included in that total (e.g., total
        treatment cost of $N, which includes product, personnel, and
-       infrastructure costs). We are interested in using the finest possible
+       infrastructure costs). We are interested in using the most-detailed-as-possible
        data. If a study reports both cost category estimates and a total cost
        estimate, **only use the cost category estimates** so that we do not
        double-count.
