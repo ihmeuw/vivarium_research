@@ -48,6 +48,12 @@ Large Scale Food Fortification (2026)
 Overview
 ++++++++
 
+Concept model diagram
++++++++++++++++++++++
+
+.. image:: fortification_concept_model.drawio.png
+  :alt: LSFF concept model diagram
+
 Definitions
 +++++++++++
 
