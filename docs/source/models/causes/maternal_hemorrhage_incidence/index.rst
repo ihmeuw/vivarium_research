@@ -198,7 +198,7 @@ The following table defines the parameters used in the calculation of maternal d
      -
    * - ASFR
      - Age-specific fertility rate
-     - get_covariate_estimates: coviarate_id=13, decomp_step='iterative'
+     - get_covariate_estimates: covariate_id=13, decomp_step='iterative'
      - Assume lognormal distribution of uncertainty.
    * - SBR
      - Still to live birth ratio

@@ -248,8 +248,7 @@ The rules by which components are triggered is as follows:
 
 * All simulant dyads pass through the pregnancy component.
 * If the broad pregnancy outcome from the pregnancy component was a live or stillbirth (NOT abortion/miscarriage/ectopic pregnancy),
-  the dyad goes through the intrapartum component.
-  (The pregnant person will never have died from antepartum maternal disorders, since the only one is abortion/miscarriage/ectopic maternal disorders.)
+  the dyad goes through the intrapartum component (regardless of whether the parent has been selected for mortality from pregnancy-component maternal disorders).
 * If the birth outcome from the intrapartum component is a live birth,
   the dyad goes through the neonatal component.
 * If the birth parent did not die from maternal disorders (antepartum or intrapartum),
@@ -317,6 +316,14 @@ Pregnancy component
         * Later pregnancy ANC attendance
         * ANC attendance category
       - 
+    * - :ref:`Pregnancy-component maternal disorders module <2024_vivarium_mncnh_portfolio_pregnancy_component_maternal_disorders_module>`
+      - * Broad pregnancy outcome
+        * Maternal age at end of pregnancy
+      - * Abortion/miscarriage/ectopic pregnancy maternal disorders YLDs
+        * Abortion/miscarriage/ectopic pregnancy maternal disorders death
+        * Hypertensive disorders of pregnancy most severe category
+      - * :ref:`Abortion/miscarriage/ectopic pregnancy maternal disorders model <2021_cause_abortion_miscarriage_ectopic_pregnancy_causes_mncnh>`
+        * :ref:`Hypertensive disorders of pregnancy model <2023_cause_hypertensive_disorders_of_pregnancy_mncnh>`
     * - :ref:`Hemoglobin at the start of pregnancy <2024_vivarium_mncnh_portfolio_hemoglobin_module>`
       - * Maternal age at end of pregnancy
       - * Hemoglobin at the start of pregnancy
@@ -368,12 +375,6 @@ Pregnancy component
         * Estimated gestational age
         * Believed preterm status
       - 
-    * - :ref:`Antepartum maternal disorders module <2024_vivarium_mncnh_portfolio_antepartum_maternal_disorders_module>`
-      - * Broad pregnancy outcome
-        * Maternal age at end of pregnancy
-      - * Abortion/miscarriage/ectopic pregnancy maternal disorders YLDs
-        * Abortion/miscarriage/ectopic pregnancy maternal disorders death
-      - * :ref:`Abortion/miscarriage/ectopic pregnancy maternal disorders model <2021_cause_abortion_miscarriage_ectopic_pregnancy_causes_mncnh>`
 
 .. _mncnh_portfolio_intrapartum_component:
 
@@ -382,7 +383,7 @@ Intrapartum component
 
 .. note::
 
-  Only pregnancies resulting in live births or stillbirths (NOT abortions/miscarriages/ectopic pregnancies), in which the parent does not die of antepartum maternal disorders, will proceed to the intrapartum component,
+  Only pregnancies resulting in live births or stillbirths (NOT abortions/miscarriages/ectopic pregnancies) will proceed to the intrapartum component,
   as described above. Both antepartum and intrapartum stillbirths will proceed to the intrapartum component. However, antepartum stillbirths will only be eligible for intrapartum interventions that act on maternal health (such as misoprostol and azithromycin) and will not be eligible for intrapartum interventions intended for neonatal health (such as antenatal corticosteroids) as the fetus will have already passed prior to the onset of labor, but delivery of the fetal remains will still be necessary. Intrapartum stillbirths will remain eligible for all intrapartum interventions. 
 
 .. warning::
@@ -961,6 +962,7 @@ Default stratifications to all observers should include scenario and input draw.
       * Azithromycin coverage
       * Misoprostol coverage
       * (for postpartum hemorrhage only) Blood loss severity category (300-500 mL, 500mL-1L, 1L+)
+      * (for hypertensive disorders of pregnancy only) Most severe category (gestational hypertension, pre-eclampsia, severe pre-eclampsia, eclampsia)
     - 
   * - 2. Births (this observer includes ALL pregnancy outcomes, including abortion/miscarriage/ectopic pregnancies that may not typically be considered "births")
     - * Pregnancy outcome
@@ -3315,6 +3317,15 @@ Default stratifications to all observers should include scenario and input draw.
       * Confirm PPH mortality is only among simulants with 1L+ blood loss 
     - Looks good!
     -  `PPH split at 300mL V&V notebooks <https://github.com/ihmeuw/vivarium_gates_mncnh/tree/cbf64cd16fec5acb66a27fa879aea891e1494542/tests/model_notebooks>`__
+  * - :code:`hypertensive_disorders_of_pregnancy_dummy`
+    - Hypertensive disorders of pregnancy cause model (dummy values)
+    - Summary of `new criteria <https://github.com/ihmeuw/vivarium_research/pull/1989/changes#diff-3a5d7fff5686683fc6ef84ab73305c65d902209dde3a5f6eae3be3768ce83812R424-R451>`__:
+      
+      * Confirm incidence risk of hypertensive disorders of pregnancy (overall) matches GBD
+      * Confirm case fatality risk for hypertensive disorders of pregnancy (overall) matches GBD
+      * Confirm dummy values for incidence risk are set as expected
+    - 
+    - 
 
 .. _facility choice code:
   https://github.com/ihmeuw/vivarium_research_mncnh_portfolio/tree/main/facility_choice

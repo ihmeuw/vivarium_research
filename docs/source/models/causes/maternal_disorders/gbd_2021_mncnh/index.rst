@@ -36,6 +36,7 @@ in the indicated model-building wave:
 .. toctree::
     :maxdepth: 1
 
+    hypertensive_disorders_of_pregnancy
     postpartum_hemorrhage
     maternal_sepsis
     obstructed_labor
@@ -43,26 +44,10 @@ in the indicated model-building wave:
     residual_maternal_disorders
     abortion_miscarriage_ectopic_pregnancy_causes
 
-.. todo::
-
-  The intrapartum component (which contains this model) says in
-  :ref:`the concept model <2024_concept_model_vivarium_mncnh_portfolio>`
-  that abortion/miscarriage/ectopic pregnancies skip it altogether.
-  That contradicts this page, in which we apply :ref:`abortion/miscarriage/ectopic
-  pregnancy maternal disorders <2021_cause_abortion_miscarriage_ectopic_pregnancy_causes_mncnh>`.
-  This should be resolved by moving that cause model to a module in the pregnancy component.
-
 Note that the postpartum depression cause model is outside of the GBD maternal disorders
 hierarchy (implemented using custom rather than GBD data) and also differs from the remaining
 maternal disorders causes in that only simulants who do not die due to any maternal disorder
 cause are eligible to become "infected" with postpartum depression.
-
-Additional maternal disorders causes to be included in a future version of the model:
-
-.. toctree::
-    :maxdepth: 1
-
-    maternal_hypertensive_disorders
 
 The remainder of this document describes maternal disorders overall,
 describes the strategy for capturing the burden of the maternal
@@ -322,6 +307,14 @@ To deal with the above two issues, we will
 * Have a single timestep that handles mortality from all the maternal
   disorders subcauses together
 
+We exclude abortion/miscarriage/ectopic pregnancy maternal disorders
+from this section.
+As documented in the concept model, both incidence and mortality for this cause
+are applied in the pregnancy component, to pregnancies that end in abortion/miscarriage/ectopic pregnancy,
+which are ineligible for all other maternal disorders subcauses.
+Therefore, the ordering here does not matter; in practice, abortion/miscarriage/ectopic pregnancy maternal disorders are
+applied in full (including mortality) before incidence of any other maternal disorders subcauses.
+
 More details are in the following two subsections.
 
 Subcause ordering
@@ -335,7 +328,7 @@ future waves, the simulation should make decisions about incidence of
 the different subcauses in the order of the suspected causal
 relationships. The specified order is:
 
-#. Maternal hypertensive disorders
+#. Hypertensive disorders of pregnancy, including pre-eclampsia syndrome
 #. Obstructed labor and uterine rupture
 #. Postpartum hemorrhage
 #. Maternal sepsis and other maternal infections
@@ -345,6 +338,9 @@ relationships. The specified order is:
 The current plan is to have a separate "incidence timestep" for each of the
 modeled subcauses, ordered as above, and the simulation will decide
 which simulants experience each subcause on the corresponding timestep.
+
+Note that the incidence of hypertensive disorders of pregnancy is handled in the pregnancy-component maternal disorders module,
+while incidence of the other maternal disorders subcauses is handled in the maternal disorders module.
 
 Note that the residual maternal disorders cause includes a subcause of 
 "late maternal deaths." Therefore, it is possible in reality that an
