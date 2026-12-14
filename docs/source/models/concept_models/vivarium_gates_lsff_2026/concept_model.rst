@@ -51,7 +51,7 @@ Overview
 Concept model diagram
 +++++++++++++++++++++
 
-.. image:: fortification_concept_model.drawio.png
+.. image:: fortification_concept_model_200dpi.drawio.png
   :alt: LSFF concept model diagram
 
 Definitions
