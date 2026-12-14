@@ -28,7 +28,7 @@ IHME central computation maintains functions for accessing GBD data, referred to
 
 Note that there is a central computation maintained conda environment that is guaranteed to have the latest version of all GBD shared functions, called :code:`gbd_env`, as described on the Shared Functions HUB page. 
 
-- Note that archived GBD rounds (for example, GBD 2017) may require archived GBD environments to access, or not be accessible at all.
+- Note that archived GBD rounds (for example, GBD 2017) may require archived GBD environments to access or may not be accessible at all.
 
 - Also note that while the :code:`gbd_env` environment is guaranteed to have the most up to date versions of shared functions, it is unlikely to include additional packages you may want to use, which is a downside of using this environment.
 
