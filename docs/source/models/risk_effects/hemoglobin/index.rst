@@ -147,21 +147,17 @@ Note that we will not be modeling direct effects of hemoglobin on the affected o
      - :math:`ir`
      - 
    * - Maternal disorders
-     - Maternal hypertensive disorders
+     - :ref:`2023_cause_hypertensive_disorders_of_pregnancy_mncnh`
      - cause
      - c369
-     - TBD
-     - Modeling strategy for hypertensive disorders cause in the MNCNH model is still outstanding. The risk effects model for this cause may require a custom approach to account for the complexity of pre-eclampsia and related interventions in the MNCNH model.
+     - ir_pre_eclampsia
+     - Risk effect not yet documented, see todo below.
    * - Neonatal outcomes
      - :ref:`Neonatal sepsis <2021_cause_neonatal_sepsis_mncnh>`
      - cause
      - c383
      - :math:`\text{CSMRisk}_{i}^\text{neonatal sepsis}` (as opposed to :math:`\text{CSMRisk}_{\text{BW}_i,\text{GA}_i}^{k}`), as defined on the :ref:`MNCNH neonatal mortality page <2021_cause_neonatal_disorders_mncnh>`
      - We will be modeling the direct effect, adjusted for mediation through LBWSG
-
-.. todo::
-
-  Update this page with hypertension cause model links when ready
 
 Note that *antepartum* (as opposed to postpartum) hemorrhage is not impacted by hemoglobin in our model,
 and as a result we exclude the antepartum hemorrhage cause model from our simulation entirely.
@@ -170,16 +166,14 @@ The Burden of Proof paper referenced above reports that "Three studies examining
 Maternal disorders
 ++++++++++++++++++++
 
+Standard strategy
+^^^^^^^^^^^^^^^^^
+
 Use the modeling strategy described below for the following maternal disorders subcauses:
 
 - :ref:`Postpartum hemorrhage <2023_cause_postpartum_hemorrhage_mncnh>`
 - :ref:`Maternal sepsis and other maternal infections <2021_cause_maternal_sepsis_mncnh>`
 - :ref:`Postpartum depression <2021_cause_postpartum_depression_mncnh>`
-- Maternal hypertensive disorders
-
-.. todo::
-
-  Link hypertension cause model documents when ready and write custom strategy for hypertensive disorders as necessary
 
 Relative risk values to calculate custom PAFs for maternal disorders can be accessed via shared functions with the following call. Prior to the GBD 2023 update, duplicate the 250 available draws twice to obtain 500 draws such that draw 0 and draw 250 have the same value.
 
@@ -211,6 +205,23 @@ Use the custom-calculated PAF values such that the maternal disorder incidence r
 .. math::
 
   ir_i = ir * (1 - PAF) * RR_i
+
+Maternal hypertensive disorders
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This strategy will be used for the :ref:`2023_cause_hypertensive_disorders_of_pregnancy_mncnh` subcause of maternal disorders.
+
+.. todo::
+   Document the custom strategy for maternal hypertensive disorders.
+
+   Some notes:
+
+   * The main outcome with a BoP model is pre-eclampsia.
+   * In order to avoid circularity with the pre-eclampsia model affecting preterm, we will use an early-pregnancy hemoglobin value, a choice which is supported by the BoP paper,
+     where first-trimester hemoglobin had a 2-star rating on this outcome and second-trimester hemoglobin had a 0-star rating.
+   * We will not model an effect on gestational hypertension, as there were no statistically significant effects found in the BoP paper.
+   * The BoP paper also assumed that the effect on severe pre-eclampsia and eclampsia would be entirely mediated through pre-eclampsia,
+     an assumption we will follow as well.
 
 Validation and Verification Criteria
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
