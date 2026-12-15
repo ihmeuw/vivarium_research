@@ -29,23 +29,36 @@ covered over 16,000 households in all 10 regions and 2 city administrations
 and children aged 6 to 59 months was collected by 24-hour recall
 [Woldeyohannes-2023]_.
 
+.. note::
+
+  The final EFNS report was not available when we began modeling Ethiopia, so
+  we have used values provided by the Gates Foundation (GF) instead. Some of
+  these values cannot be traced to the final report, and GF did not document
+  the source for the values. See the sections below for details.
+
+  We may switch to extracting values directly from the survey in the future.
+  The survey reports coverage and intake by wealth quintile, and intake by age
+  group, so this would also allow us to use values stratified by those groups.
+
 Data we use
 +++++++++++
 
-Coverage (share of people consuming the vehicle)
-------------------------------------------------
+Coverage (share of households consuming the vehicle)
+----------------------------------------------------
 
-The Gates Foundation provided the share of households consuming each
-fortifiable (industrially processed) vehicle from preliminary results of the
-EFNS 2021–2022 survey. The national values aren't stratified by wealth quintile,
-sex, or age, so we use the same values for all population groups in our model.
+We use national coverage values provided by the Gates Foundation (GF). GF did
+not document the source for these values. The wheat value differs from the EFNS
+final report, while the salt value is close to it. The values are not
+stratified by wealth quintile, sex, or age, so we use the same values for all
+population groups in our model.
 
 Intake of the vehicle
 ---------------------
 
-The Gates Foundation provided the mean intake of each vehicle. Mean intake is
-reported in grams per capita per day, by wealth quintile. We divide it by
-national coverage to get intake among consumers, which is what the model uses:
+As with coverage, we currently use mean intake values provided by GF. Mean
+intake is reported in grams per capita per day, by wealth quintile. We divide
+it by national coverage to get intake among consumers, which is what the model
+uses:
 
 .. math::
 
@@ -54,8 +67,9 @@ national coverage to get intake among consumers, which is what the model uses:
 
 .. note::
 
-  Some of these values differ substantially from the EFNS final report
-  [EFNS-2021]_. The source of these numbers is unclear.
+  The national mean intake for wheat matches Table 7.59 in the EFNS final
+  report [EFNS-2021]_, but the wealth-stratified values differ from the report.
+  Salt intake also differs from the report, and its source is unclear.
 
 The source of the standard deviation (SD) of intake differs by vehicle. For
 salt, we use the SD from a 24-hour recall survey of adults in Addis Ababa
@@ -74,18 +88,12 @@ wealth quintile because the mean does.
 Assumptions and limitations
 +++++++++++++++++++++++++++
 
-Several assumptions above affect the results and should be kept in mind when
+An assumption above affects the results and should be kept in mind when
 interpreting them:
 
 - Coverage is a household-level share, applied here to women of reproductive
   age. It is one national value applied to every wealth quintile, sex and age
   group, even though coverage likely differs across them.
-- Intake is for the vehicle in any form, while coverage is only for the
-  fortifiable (industrially processed) vehicle. Dividing per capita intake by
-  coverage credits consumers of the fortifiable vehicle with unprocessed and
-  homemade product as well.
-- The salt SD comes from a survey of adults in Addis Ababa, not a national
-  sample, and is applied to every wealth quintile.
 
 References
 ++++++++++
