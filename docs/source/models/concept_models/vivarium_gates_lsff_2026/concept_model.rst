@@ -274,6 +274,13 @@ fortificant scenarios we will run on each pathway for that nutrient.
         * rice (1.3)
       -
       -
+    * - Bangladesh
+      - * wheat (55)
+        * rice (60)
+      - * wheat (2)
+        * rice (1.7)
+      -
+      -
 
 In addition to the intervention scenarios corresponding to the table
 above, we will also model a *baseline scenario* for each arm,
