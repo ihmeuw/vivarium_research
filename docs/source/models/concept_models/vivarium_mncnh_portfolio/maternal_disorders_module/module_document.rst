@@ -93,7 +93,7 @@ There are specific variables that will affect these cause models, summarized in 
     -
   * - Hemoglobin at end of pregnancy
     - :ref:`Hemoglobin component <2024_vivarium_mncnh_portfolio_hemoglobin_module>`
-    - Maternal sepsis, postpartum hemorrhage, maternal depressive disorders, maternal hypertensive disorders
+    - Maternal sepsis, postpartum hemorrhage, maternal depressive disorders
     - See :ref:`hemoglobin risk effects document <2023_hemoglobin_effects>`
     -
 
