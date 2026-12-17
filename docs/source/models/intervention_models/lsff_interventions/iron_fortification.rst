@@ -13,27 +13,29 @@ Iron fortification
 
     * - Abbreviation
       - Definition
-    * - DALY
-      - Disability-adjusted life year
-    * - DHS
-      - Demographic and Health Surveys
     * - GBD
       - Global Burden of Disease
     * - LBWSG
       - Low birth weight and short gestation
+    * - LSFF
+      - Large-scale food fortification
+    * - MNCNH
+      - Maternal, newborn, and child nutrition and health
+    * - RR
+      - Risk ratio
+    * - UI
+      - Uncertainty interval
     * - WBPRA
       - Women and birthing people of reproductive age
     * - WRA
       - Women of reproductive age
-    * - YLDs
-      - Years lived with disability
-    * - YLLs
-      - Years of life lost
 
 Overview
 ++++++++
 
-The following table summarizes the outcomes affected by iron
+This intervention model was developed for the :ref:`2026 Large-Scale
+Food Fortification (LSFF) <2026_concept_model_vivarium_gates_lsff>`
+project. The following table summarizes the outcomes affected by iron
 fortification in our model.
 
 .. list-table:: Affected Outcomes
@@ -76,7 +78,6 @@ status, which is a deterministic function of hemoglobin level) among the
 entire population.
 
 .. list-table:: Population restrictions for iron effect on hemoglobin
-  :widths: 15 15 15
   :header-rows: 1
 
   * - Restriction
@@ -122,7 +123,7 @@ iron or different intake levels in the population.
 
   * - Population
     - Vehicle
-    - Effect size (95% CI)
+    - Effect size (95% UI)
     - Source
     - Note
   * - All
@@ -150,7 +151,7 @@ iron or different intake levels in the population.
       we went with the more conservative effect from [Gera-2012]_.
 
 In addition to the effect sizes above, [Athe-2020]_ reports an effect
-size of +4.45 g/L (95% CI: 2.73--6.17) among pregnant women
+size of +4.45 g/L (95% UI: 2.73--6.17) among pregnant women
 specifically, irrespective of vehicle, but we are not currently using
 this effect size in our model.
 
@@ -174,9 +175,6 @@ this effect size in our model.
     substantial model updates, so we have not yet prioritized it. It may
     be worth doing a back-of-the-envelope calculation to estimate how
     this alternative strategy would compare to our current results.
-
-, and then use risk effects of hemoglobin to estimate the impact on
-maternal disorders, birthweight, and gestational age
 
 Maternal disorders
 ------------------
@@ -222,8 +220,11 @@ maternal disorders.
 Population for maternal disorders effects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Maternal disorders are health complications that arise during pregnancy,
+childbirth or the postpartum period, so we model the effect of iron
+fortification on maternal disorders among women and birthing people (WBPRA) who are pregnant or postpartum.
+
 .. list-table:: Population restrictions for iron effect on maternal disorders
-  :widths: 15 15 15
   :header-rows: 1
 
   * - Restriction
@@ -240,7 +241,10 @@ Population for maternal disorders effects
     -
   * - Age group end
     - 50_to_54
-    -
+    - This is the oldest age group for the *initial* population in the
+      pregnancy microsimulation, but simulants may enter the next age
+      group during pregnancy or the postpartum period, and the effects
+      of iron fortification still apply for these older simulants.
   * - Other
     - Pregnant or postpartum
     -
@@ -248,15 +252,21 @@ Population for maternal disorders effects
 Birth weight
 ------------
 
+It is well established that iron intake during pregnancy affects birth
+weight. We model iron fortification among pregnant people in the
+pregnancy microsimulation, and then the child microsimulation estimates
+the effect of birth weight on neonatal mortality via the :ref:`low birth
+weight and short gestation (LBWSG) risk effects model
+<2021_risk_effect_lbwsg>`.
+
 Population for birth weight effects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-It is well established that iron intake during pregnancy affects birth
-weight. We capture the effect of iron fortification on birth weight by
-modeling iron fortification among the pregnant population.
+We capture the effect of iron fortification on birth weight by modeling
+iron fortification among the pregnant population, which is a subset of
+WBPRA.
 
 .. list-table:: Population restrictions for iron effect on birth weight
-  :widths: 15 15 15
   :header-rows: 1
 
   * - Restriction
@@ -273,7 +283,10 @@ modeling iron fortification among the pregnant population.
     -
   * - Age group end
     - 50_to_54
-    -
+    - This is the oldest age group for the *initial* population in the
+      pregnancy microsimulation, but simulants may enter the next age
+      group during pregnancy, and the effects of iron fortification
+      still apply for these older simulants.
   * - Pregnant
     - True
     -
@@ -282,20 +295,20 @@ Effect size for birth weight
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [Athe-2020]_ reports risk ratios for iron fortification on the binary
-outcomes of low birth weight (LBW) and preterm birth (PTB) (see
-:ref:`below <iron_fortification_low_birth_weight>`), but we found no
-studies directly measuring the effect of iron fortification on birth
-weight as a continuous variable. However, [Haider-2013]_ reports a
-dose-response relationship for iron supplementation on birth weight. We
-assume that this effect will also apply at the lower iron levels found
-in fortified foods.
+outcomes of low birth weight and preterm birth (see :ref:`below
+<iron_fortification_low_birth_weight>`), but we found no studies
+directly measuring the effect of iron fortification on birth weight as a
+continuous variable. However, [Haider-2013]_ reports a dose-response
+relationship for iron supplementation on birth weight. We assume that
+this effect will also apply at the lower iron levels found in fortified
+foods.
 
 .. list-table:: Effect size on birth weight
   :header-rows: 1
 
   * - Population
     - Vehicle
-    - Effect size (95% CI)
+    - Effect size (95% UI)
     - Source
     - Note
   * - Pregnant people
@@ -325,6 +338,21 @@ conservative for fortification-level doses.
   Supplementary fig 15 from [Haider-2013]_: Exposure-response
   relationship between iron dose up to 66 mg/day and birth weight.
 
+.. note::
+
+  The :ref:`GBD 2023 hemoglobin risk effects <2023_hemoglobin_effects>`
+  include risk curves for the effect of hemoglobin on low birth weight
+  and on preterm birth. In the :ref:`MNCNH Portfolio project
+  <2024_concept_model_vivarium_mncnh_portfolio>`, we have used these
+  risk curves to derive continuous shifts in birth weight and
+  gestational age. If we update our hemoglobin risk effects model for
+  the :ref:`LSFF project <2026_concept_model_vivarium_gates_lsff>`, we
+  could use the same approach here, modeling the mediation of the effect
+  of iron on birth weight (and gestational age) through hemoglobin,
+  instead of using the direct effect from [Haider-2013]_ above. However,
+  this would require substantial model updates, and we have not yet
+  prioritized it.
+
 .. _iron_fortification_low_birth_weight:
 
 Risk ratio for low birth weight
@@ -335,12 +363,12 @@ effect of iron fortification on low birth weight. This RR is not used as
 input in the model, but it can be use for external validation of the
 effect from [Haider-2013]_ captured in our results.
 
-.. list-table:: Risk ratio of iron fortification on low birth weight (LBW)
+.. list-table:: Risk ratio for iron fortification effect on low birth weight
   :header-rows: 1
 
   * - Population
     - Vehicle
-    - Effect size (95% CI)
+    - Effect size (95% UI)
     - Source
     - Note
   * - Pregnant people
