@@ -381,6 +381,18 @@ effect from [Haider-2013]_ captured in our results.
 Assumptions and limitations
 +++++++++++++++++++++++++++
 
+* Our effect size on hemoglobin treats fortification as a binary
+  variable rather than using a continuous measure of iron intake from
+  fortification, so we are unable to quantify differences in effects due
+  to different concentrations of iron or different intake levels in the
+  population.
+* The effect size on hemoglobin in [Dorbu-2026]_ was measured among WRA,
+  but we are applying it to the entire population.
+* Our effect size on birthweight from [Haider-2013]_ comes from studies
+  about iron supplementation rather than iron fortification, and we are
+  assuming that the estimated dose-response relationship remains valid
+  at the lower iron doses used in fortification.
+
 References
 ++++++++++
 
