@@ -4,6 +4,12 @@
 Iron fortification
 ==================
 
+.. attention::
+
+  This intervention model was developed for the :ref:`2026 Large-Scale
+  Food Fortification (LSFF) <2026_concept_model_vivarium_gates_lsff>`
+  project.
+
 .. contents::
     :local:
 
@@ -33,9 +39,7 @@ Iron fortification
 Overview
 ++++++++
 
-This intervention model was developed for the :ref:`2026 Large-Scale
-Food Fortification (LSFF) <2026_concept_model_vivarium_gates_lsff>`
-project. The following table summarizes the outcomes affected by iron
+The following table summarizes the outcomes affected by iron
 fortification in our model.
 
 .. list-table:: Affected Outcomes
@@ -53,7 +57,7 @@ fortification in our model.
   * - Maternal disorders
     - Reduces incidence
     - Yes
-    - Mediated through hemoglobin (at end of pregnancy?)
+    - Mediated through hemoglobin during and after pregnancy
   * - Infant birth weight
     - Increases birth weight
     - Yes
