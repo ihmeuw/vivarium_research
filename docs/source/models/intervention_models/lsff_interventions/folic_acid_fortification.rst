@@ -4,6 +4,12 @@
 Folic acid fortification
 ========================
 
+.. attention::
+
+  This intervention model was developed for the :ref:`2026 Large-Scale
+  Food Fortification (LSFF) <2026_concept_model_vivarium_gates_lsff>`
+  project.
+
 .. contents::
     :local:
 
@@ -19,6 +25,8 @@ Folic acid fortification
       - Demographic and Health Surveys
     * - GBD
       - Global Burden of Disease
+    * - LSFF
+      - Large-scale food fortification
     * - NTDs
       - Neural tube defects
     * - RBC folate
@@ -53,9 +61,10 @@ fortification in our model.
   * - Neural tube defects
     - Reduces birth prevalence
     - Yes
-    - Mediated through RBC folate
-  * - Hemoglobin concentration
-    - Increases population mean
+    - Mediated through pre-pregnancy RBC folate levels of birthing
+      parent
+  * - Anemia
+    - Increases hemoglobin concentration
     - Yes, in Ethiopia only
     - Mediated through serum folate. Based on highly speculative
       evidence.
@@ -197,8 +206,8 @@ The NTD model also requires the following additional data inputs:
   (currently set to a placeholder of 1 in each quintile for all
   locations, meaning no disparity)
 
-Hemoglobin via serum folate (Ethiopia only)
--------------------------------------------
+Hemoglobin and anemia via serum folate (Ethiopia only)
+------------------------------------------------------
 
 We make provisional estimates of the effect of folic acid fortification
 on anemia in Ethiopia, where research suggests substantial anemia burden
