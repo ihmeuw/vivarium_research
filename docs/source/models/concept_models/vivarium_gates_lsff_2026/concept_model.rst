@@ -30,9 +30,9 @@
 
 .. _2026_concept_model_vivarium_gates_lsff:
 
-====================================================
-Vivarium Gates Large Scale Food Fortification (2026)
-====================================================
+=====================================
+Large Scale Food Fortification (2026)
+=====================================
 
 .. contents::
   :local:
@@ -47,6 +47,12 @@ Vivarium Gates Large Scale Food Fortification (2026)
 
 Overview
 ++++++++
+
+Concept model diagram
++++++++++++++++++++++
+
+.. image:: fortification_concept_model_200dpi.drawio.png
+  :alt: LSFF concept model diagram
 
 Definitions
 +++++++++++
@@ -65,11 +71,13 @@ vehicle
   vitamins and minerals to a population.
 
 fortifiable vehicle
-  The share of a vehicle for which it is feasible to add fortificants.
-  This usually means the share of the vehicle that is industrially
-  produced. For double fortified salt, this indicates the share of the
-  iodized salt industry that is amenable to fortifying with iron or
-  folic acid in addition to iodine.
+  The subset of a vehicle for which it is feasible to add fortificants.
+  This is usually the subset of the vehicle that is industrially
+  produced, since fortification is usually feasible at any industrial
+  production facility. For double fortified salt in particular, not all
+  industrial production facilities are expected to be able to fortify
+  with iron or folic acid (in addition to iodine), so the fortifiable
+  salt is a proper subset even of the industrially produced salt.
 
 Intervention pathways
 ---------------------
@@ -106,11 +114,11 @@ effective coverage
     micronutrients it contains will be bioavailable at the intended
     level, so that effective coverage measures the potential of
     fortification to impact population health.
-  * *Intervention coverage* is usally defined as the fraction of people
-    receiving an intervention among those who need it. By contrast, the
-    denominator of *effective coverage* is the whole population---that
-    is, a person can contribute to the effective coverage of
-    fortification whether or not they have a micronutrient deficiency.
+  * *Intervention coverage* is usually defined as the fraction of people
+    receiving an intervention among those who need it. "Those who need
+    it" is not as obvious for food fortification as for other
+    interventions we have modeled. We define the denominator of
+    effective coverage as the whole population.
   * Effective coverage as defined here may not fully capture all the
     details necessary to specify the level of fortification in a
     population. In particular, it does not capture the fact that a
@@ -234,7 +242,7 @@ A **fortificant scenario** for the LSFF model is described by a 5-tuple:
 The following table contains one bulleted entry for each fortificant
 scenario we will model for the fortification intervention. It lists the
 concentration of each fortificant (added nutrient) in each vehicle by
-location, in units of micrograms per gram (µg/g), or equivaently, parts
+location, in units of micrograms per gram (µg/g), or equivalently, parts
 per million (ppm). The corresponding coverage and effectiveness values
 for the various scenarios will be defined in separate data files. The
 table is organized by nutrient so that we can easily see how many
@@ -270,6 +278,13 @@ fortificant scenarios we will run on each pathway for that nutrient.
         * salt (975)
       - * wheat (0.1)
         * rice (1.3)
+      -
+      -
+    * - Bangladesh
+      - * wheat (55)
+        * rice (60)
+      - * wheat (2)
+        * rice (1.7)
       -
       -
 
@@ -330,15 +345,18 @@ by.
       - * fortificant
         * wealth quintile
 
+Note that not every possible stratification will apply to every data
+need in a category, and whether we stratify or not depends on what data
+we have available. The subsections below give some additional details
+about the data needs in each category.
+
 Observe that the table includes the four components (coverage,
 consolidation, FFF, effectiveness) of :ref:`effective coverage
 <lsff_2026_effective_coverage_components>`, which is usually the
-quantity the model cares about.
-
-Note that not every possible stratification will apply to every data
-need in a category, and whether we stratify or not depends on what data
-we have available. The following subsections give some additional
-details about the data needs in each category.
+quantity the model cares about. In addition to calculating effective
+coverage from the quantities in the table, the parts of the model
+implemented as microsimulations can also use "`partial fortification
+coverage`_" data, described below.
 
 Vehicle consumption data
 ------------------------
@@ -487,6 +505,10 @@ Here is a table summarizing the data that GF provides.
 
 Country-specific data
 ---------------------
+
+Each country has its own idiosyncratic data sources, so our strategy for
+which data to get where varies by location. We describe the data
+strategy for each location on its own page, listed below.
 
 .. toctree::
     :maxdepth: 1

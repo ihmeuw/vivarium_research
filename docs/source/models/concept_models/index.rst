@@ -16,10 +16,17 @@ Active concept model documents can be found here:
    vivarium_mace_rct/concept_model
    vivarium_gates_lsff_2026/concept_model
 
-A list of all (active and complete) concept model documents can be found here:
+A list of all (active and inactive) concept model documents can be found here:
 
 .. toctree::
    :maxdepth: 1
    :glob:
 
    */concept_model*
+
+Here is the template for creating a new concept model document:
+
+.. toctree::
+   :maxdepth: 1
+
+   ../templates/concept_model_template
