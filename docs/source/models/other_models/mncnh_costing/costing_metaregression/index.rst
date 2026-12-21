@@ -134,7 +134,10 @@ Please follow the steps below to ensure consistent and accurate processing of co
       - **Location** (which we will likely use as a covariate in our models),
         e.g., a study that reports separate costs for three countries or
         regions.
-      - **Year**, i.e., the year in which the cost data were collected or reported (not year of publication necessarily).
+      - **Year**, i.e., the year in which the cost data were collected or reported.
+        Note: there are three types of 'year': the publication year (in the study ID),
+        the year the cost data were collected (``data_year``), and the yearthe costs
+        were reported (``currency_year``).
       - **Other stratifications**, e.g., a study that reports the unit costs of
         three different formulations of IV iron. Please include each of these
         estimates in their own row, but record the details in the ``addit_stratification``
@@ -148,7 +151,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
         the team drive). Follow the naming convention for each intervention
         CSV: ``mncnh_costing_extraction_{intervention}.csv``. 
         Please update the README file in the same directory accordingly.
-        See ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt\mncnh_costing_extraction_mms_2026-10-12.csv``
+        See ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt\iron_int_costs.csv``
         as an example of the expected format for the processed CSV.
 
 Meta-regression analysis with MR-BRT 
