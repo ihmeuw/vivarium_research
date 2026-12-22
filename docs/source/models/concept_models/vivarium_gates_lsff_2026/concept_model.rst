@@ -196,8 +196,10 @@ and thus
   :ref:`compliance <lsff_2026_compliance>` data, we split it equally
   between FFF and effectiveness (FFF = effectiveness =
   :math:`\sqrt{\text{compliance}}`) in both baseline and intervention
-  scenarios. However, we store the components differently in the two
-  kinds of scenario:
+  scenarios. The square roots are currently rounded to 2 decimal places.
+  We have decided to stop rounding them, once the new data pipeline
+  reproduces the current model inputs. We store the components
+  differently in the two kinds of scenario:
 
   * **Baseline:** Consolidation and FFF are combined into a single FFV
     value, and effectiveness is stored separately. For GF data, the FFV
@@ -440,9 +442,32 @@ Vehicle fortification data
   fortifiable food people in different wealth quintiles are eating.
 * We sometimes have data showing that FFV (fortified fraction of
   vehicle) varies by wealth quintile, which makes sense if people in
-  different quintiles are getting their food from different sources. We
-  could encode this difference by stratifying either consolidation or
-  FFF (fortified fraction of fortifiable) by wealth quintile.
+  different quintiles are getting their food from different sources.
+  When it does, we decide which component the variation belongs to,
+  consolidation or FFF (fortified fraction of fortifiable), based on what
+  causes it. We also decide whether the intervention scenarios keep it,
+  since their components come from different data. For example, if
+  poorer households buy less industrially processed vehicle, the
+  variation is in consolidation, and an intervention that fortifies all
+  industrially processed vehicle would keep it. If poorer households buy
+  unfortified brands of an industrially processed vehicle, the variation
+  is in FFF, and an intervention that fortifies all brands would remove
+  it.
+
+  *Example (data as of 2026-12):* NFCMS reports that the FFV of bouillon
+  in Nigeria ranges from 0.52 in the poorest quintile to 0.70 in the
+  richest. Bouillon is essentially all industrially produced (GF's 2035
+  consolidation is 1.0), so this variation is in FFF, and the
+  intervention, with the same FFF in every quintile, removes it. Because
+  we currently assume a baseline effectiveness of 0 for bouillon, the
+  variation does not change baseline effective coverage.
+* When a source gives only compliance, we split it equally between FFF
+  and effectiveness, so that each equals
+  :math:`\sqrt{\text{compliance}}`, without rounding. We record this
+  split as an explicit choice for each scenario, with its reason, rather
+  than as an unstated default, so that it can be replaced when we have
+  better data, such as a survey FFV (see :ref:`below
+  <lsff_2026_combining_fortification_data>`).
 * In general, FFF may or may not vary by fortificant.
 * Sometimes we have fortificant-specific data for effectiveness,
   and sometimes we don't. Typically, we will assume that effectiveness
