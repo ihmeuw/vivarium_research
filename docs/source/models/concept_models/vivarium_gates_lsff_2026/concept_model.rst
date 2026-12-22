@@ -476,7 +476,7 @@ All four components are fractions in :math:`[0, 1]`, and FFV and
 compliance are products of them. This implies:
 
 .. math::
-    \text{FFV} &\le \text{consolidation}, \\
+    \text{FFV} &\le \min(\text{consolidation}, \text{FFF}), \\
     \text{compliance} &\le \min(\text{FFF}, \text{effectiveness}),
     \quad\text{and} \\
     \text{consolidation} \times \text{compliance} &\le \text{FFV}.
