@@ -307,8 +307,11 @@ on the :ref:`LSFF interventions page <lsff_intervention_models>`:
 * :ref:`Folic acid fortification <folic_acid_fortification>`
 * :ref:`Iron fortification <iron_fortification>`
 
-Common data needed in all scenarios
-+++++++++++++++++++++++++++++++++++
+Data needs beyond GBD
++++++++++++++++++++++
+
+The LSFF project is atypical among our simulation models in that it
+requires a large number of data inputs beyond what we can get from GBD.
 
 Certain data is needed for each fortificant scenario (including
 intervention, baseline, and zero scenarios). This section lists these
@@ -318,32 +321,97 @@ depend on the location and vehicle (the arm). The following table lists
 each data need and the additional variables it is (or may be) stratified
 by.
 
-.. list-table:: Data needs for each fortificant scenario
+Population stratifications:
+
+* population (pregnant people, WBPRA, or all), or more
+  generally,
+
+  * age
+  * sex
+  * pregnancy status
+
+
+.. list-table:: Non-GBD data needs
     :header-rows: 1
-    :widths: 20 40 40
 
     * - Category
       - Data needed by model
-      - Additional stratifications
+      - Stratifications
+      - Needed where
+    * - Effect sizes
+      - * iron effect sizes
+        * folic acid effect sizes
+      - * vehicle
+        * fortificant
+        * population
+      - The effect sizes for each nutrient are needed in all fortificant
+        scenarios for that nutrient
     * - Vehicle consumption data
-      - * coverage (% of population)
-        * intake per capita (g/day)
+      - * vehicle coverage (% of population)
+        * vehicle intake per capita (g/day)
 
           * mean
           * standard deviation
-      - * population (pregnant people, WBPRA, or all), or more
-          generally,
-
-          * age
-          * sex
+      - * location
+        * vehicle
+        * population
         * wealth quintile
+      - All fortificant scenarios
+    * - Folate consumption data
+      - * mean folate intake per capita (µg/day)
+      - * location
+        * population
+        * wealth quintile
+      - Folate scenarios (see folate page)
     * - Vehicle fortification data
       - * consolidation (% of vehicle)
         * FFF (% of fortifiable)
         * effectiveness (% of fortified)
         * nutrient concentration (ppm)
-      - * fortificant
+        * date when fortification started
+      - * location
+        * vehicle
+        * fortificant
         * wealth quintile
+      - All fortificant scenarios
+    * - `Partial fortification coverage`_ data (defined below)
+      - * full fortification coverage
+        * any fortification coverage
+        * partial fortification coverage
+
+          * mean
+          * standard deviation
+      - * location
+        * vehicle
+        * population
+        * wealth quintile
+      - Any fortificant scenario in which we have data about partial
+        fortification coverage
+    * - Burden disparities by wealth quintile
+      - * wealth quintile probabilities
+        * disparities between wealth quintiles for the following
+          measures:
+
+          * hemoglobin concentration
+
+            * mean
+            * standard deviation
+          * mean birth weight
+          * maternal disorders deaths
+          * births + stillbirths
+          * neural tube defect deaths
+      - * location
+        * population
+      - All locations except for those in which we don't have enough
+        data to stratify by wealth quintile (see DHS page)
+
+::
+
+  wealth_quintile_probabilities/
+  hemoglobin/mean_disparities/
+  hemoglobin/sd_disparities/
+  birth_weight_disparities/
+  maternal_disorders_incidence_disparities
 
 Note that not every possible stratification will apply to every data
 need in a category, and whether we stratify or not depends on what data
