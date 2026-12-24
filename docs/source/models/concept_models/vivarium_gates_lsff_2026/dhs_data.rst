@@ -41,11 +41,11 @@ Surveys used
 
 .. note::
 
-  Would it be useful to use different survey years based on availability of
-  data? If two survey years have different variables available, we could use
-  both surveys. This could also help with making sure we use the most recent
-  data where appropriate (instead of being limited by variable
-  availability).
+  We currently use the same survey for the different DHS variables needed for
+  each country. We may change this in a future model to use different survey
+  years for each variable, based on availability of data. This could help
+  with making sure we use the most recent data where appropriate (instead of
+  being limited by variable availability).
 
 .. _lsff_2026_dhs_wealth_quintile_probabilities:
 
@@ -74,14 +74,17 @@ These probabilities do two jobs:
 Hemoglobin disparities
 ++++++++++++++++++++++
 
-We calculate altitude-adjusted hemoglobin level (weighted mean and standard
-deviation), stratified by wealth quintile, pregnancy status, sex and age
-group. We make three assumptions about age groups:
+DHS measures hemoglobin in only two populations: children under 5 and women
+ages 15–49, who we split into pregnant and non-pregnant using self-reported
+pregnancy status. For these groups, we calculate altitude-adjusted hemoglobin
+(weighted mean and standard deviation) by wealth quintile. Our models need
+hemoglobin for all ages and both sexes, so we fill in the rest from these
+values. The women's values are used for all women 15+. Men 15+ are assumed to
+be the same as non-pregnant women. Ages 5–15 are a 50/50 average of the child
+and non-pregnant adult values.
 
-- Ages 0–5 come from child hemoglobin.
-- Ages 15+ come from women. Men 15+ are assumed to be the same as
-  non-pregnant women.
-- Ages 5–15 are a 50/50 average of the child and adult values.
+We only use the DHS values for the relative differences between wealth
+quintiles. The hemoglobin levels themselves come from GBD.
 
 We use the 2011 WHO altitude adjustment for all countries. The Nigeria
 2023–2024 survey also has values using the 2024 WHO adjustment, but we don't
@@ -136,7 +139,9 @@ used as a multiplier in the child sim (maternal characteristics component).
   mostly happens in health facilities. Coverage is lower in the lower wealth
   quintiles, so their estimates rely more on facility births, which may not
   be typical of the quintile. We reviewed the results and judged them
-  reasonable to use, but they should be treated with caution.
+  reasonable to use based on the trend of disparities, but they should be
+  treated with caution. Using imputation could result in a bigger disparity
+  gradient, and may be implemented in a future model.
 
 .. _lsff_2026_dhs_fertility_disparities:
 
