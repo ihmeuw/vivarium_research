@@ -473,6 +473,25 @@ given the following additional data:
   that is fortified, for those where the vehicle they consume is
   partially fortified)
 
+These data describe how the fortified fraction of the vehicle is spread
+among consumers. The mean fraction of consumed vehicle that is fortified,
+over all consumers, is
+
+.. math::
+    \text{full} + (\text{any} - \text{full})
+    \times \text{partial coverage mean},
+
+which plays the role of :ref:`FFV <lsff_2026_ffv>` in the baseline
+effective coverage (ignoring differences in how much each consumer
+eats). When we have no partial coverage data, we set any = full = FFV and
+the partial mean to 0, so that each consumer eats either only fortified
+or only unfortified vehicle. When we do have partial coverage data
+(currently only for India rice, from HCES), they determine the baseline
+FFV, and consolidation × FFF should be consistent with them. Intervention
+scenarios do not use partial coverage data: the microsimulations add
+consumers who eat only fortified vehicle until the FFV reaches the
+intervention's consolidation × FFF.
+
 Vehicle fortification data
 --------------------------
 
