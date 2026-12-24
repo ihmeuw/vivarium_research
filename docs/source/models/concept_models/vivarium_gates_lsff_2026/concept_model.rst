@@ -338,7 +338,7 @@ Population stratifications:
       - Data needed by model
       - Stratifications
       - Needed where
-    * - Effect sizes
+    * - `Effect sizes`_
       - * iron effect sizes
         * folic acid effect sizes
       - * vehicle
@@ -346,7 +346,7 @@ Population stratifications:
         * population
       - The effect sizes for each nutrient are needed in all fortificant
         scenarios for that nutrient
-    * - Vehicle consumption data
+    * - `Vehicle consumption data`_
       - * vehicle coverage (% of population)
         * vehicle intake per capita (g/day)
 
@@ -357,13 +357,13 @@ Population stratifications:
         * population
         * wealth quintile
       - All fortificant scenarios
-    * - Folate consumption data
+    * - `Folate consumption data`_
       - * mean folate intake per capita (µg/day)
       - * location
         * population
         * wealth quintile
       - Folate scenarios (see folate page)
-    * - Vehicle fortification data
+    * - `Vehicle fortification data`_
       - * consolidation (% of vehicle)
         * FFF (% of fortifiable)
         * effectiveness (% of fortified)
@@ -374,7 +374,7 @@ Population stratifications:
         * fortificant
         * wealth quintile
       - All fortificant scenarios
-    * - `Partial fortification coverage`_ data (defined below)
+    * - `Partial fortification coverage`_ data
       - * full fortification coverage
         * any fortification coverage
         * partial fortification coverage
@@ -387,7 +387,7 @@ Population stratifications:
         * wealth quintile
       - Any fortificant scenario in which we have data about partial
         fortification coverage
-    * - Burden disparities by wealth quintile
+    * - `Burden disparities by wealth quintile`_
       - * wealth quintile probabilities
         * disparities between wealth quintiles for the following
           measures:
@@ -397,7 +397,7 @@ Population stratifications:
             * mean
             * standard deviation
           * mean birth weight
-          * maternal disorders deaths
+          * maternal disorders incidence rate
           * births + stillbirths
           * neural tube defect deaths
       - * location
@@ -425,6 +425,9 @@ quantity the model cares about. In addition to calculating effective
 coverage from the quantities in the table, the parts of the model
 implemented as microsimulations can also use "`partial fortification
 coverage`_" data, described below.
+
+Effect sizes
+------------
 
 Vehicle consumption data
 ------------------------
@@ -455,8 +458,32 @@ Vehicle consumption data
   pages <lsff_2026_interventions>` for details about whether a
   particular pathway requires vehicle intake data.
 
+Folate consumption data
+-----------------------
+
+Vehicle fortification data
+--------------------------
+
+* While it is theoretically possible for vehicle consolidation
+  (fortifiability) to depend on the fortificant, in practice we
+  generally assume that consolidation is a property of the vehicle
+  itself, independent of the fortificant. Consolidation may, however,
+  depend on wealth quintile if we have data that indicates how much
+  fortifiable food people in different wealth quintiles are eating.
+* We sometimes have data showing that FFV (fortified fraction of
+  vehicle) varies by wealth quintile, which makes sense if people in
+  different quintiles are getting their food from different sources. We
+  could encode this difference by stratifying either consolidation or
+  FFF (fortified fraction of fortifiable) by wealth quintile.
+* In general, FFF may or may not vary by fortificant.
+* Sometimes we have fortificant-specific data for effectiveness,
+  and sometimes we don't. Typically, we will assume that effectiveness
+  is independent of wealth quintile.
+* Nutrient concentration obviously must depend on the fortificant, and
+  it will never depend on wealth quintile.
+
 Partial fortification coverage
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------
 
 As noted when we defined :ref:`effective coverage
 <lsff_2026_effective_coverage_components>` above, effective coverage
@@ -492,26 +519,8 @@ scenarios do not use partial coverage data: the microsimulations add
 consumers who eat only fortified vehicle until the FFV reaches the
 intervention's consolidation × FFF.
 
-Vehicle fortification data
---------------------------
-
-* While it is theoretically possible for vehicle consolidation
-  (fortifiability) to depend on the fortificant, in practice we
-  generally assume that consolidation is a property of the vehicle
-  itself, independent of the fortificant. Consolidation may, however,
-  depend on wealth quintile if we have data that indicates how much
-  fortifiable food people in different wealth quintiles are eating.
-* We sometimes have data showing that FFV (fortified fraction of
-  vehicle) varies by wealth quintile, which makes sense if people in
-  different quintiles are getting their food from different sources. We
-  could encode this difference by stratifying either consolidation or
-  FFF (fortified fraction of fortifiable) by wealth quintile.
-* In general, FFF may or may not vary by fortificant.
-* Sometimes we have fortificant-specific data for effectiveness,
-  and sometimes we don't. Typically, we will assume that effectiveness
-  is independent of wealth quintile.
-* Nutrient concentration obviously must depend on the fortificant, and
-  it will never depend on wealth quintile.
+Burden disparities by wealth quintile
+-------------------------------------
 
 Raw input data
 ++++++++++++++
