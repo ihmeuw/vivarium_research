@@ -192,16 +192,42 @@ and thus
 
 .. note::
 
-  Our current implementation (as of 2026-11-12) uses FFV to measure
-  baseline fortification, so the first factorization is more relevant
-  for the baseline scenario. On the other hand, GF gives us
-  consolidation and compliance (both baseline estimates and
-  projected/aspirational intervention levels), so the second
-  factorization is more relevant for intervention scenarios, and we need
-  to convert to FFV if we want to use GF's numbers in baseline. It may
-  make things simpler (and less confusing) if we standardized our
-  treatment of baseline and intervention data, factoring both into all
-  four basic components of effective coverage.
+  **Current implementation (as of 2026-12-18).** When we have only
+  :ref:`compliance <lsff_2026_compliance>` data, we split it equally
+  between FFF and effectiveness (FFF = effectiveness =
+  :math:`\sqrt{\text{compliance}}`) in both baseline and intervention
+  scenarios. The square roots are currently rounded to 2 decimal places.
+  We have decided to stop rounding them, once the new data pipeline
+  reproduces the current model inputs. We store the components
+  differently in the two kinds of scenario:
+
+  * **Baseline:** Consolidation and FFF are combined into a single FFV
+    value, and effectiveness is stored separately. For GF data, the FFV
+    is GF's *current* consolidation times :math:`\sqrt{\text{current
+    compliance}}`. Baseline data can also come from other sources, e.g.,
+    an FFV measured in a survey, together with an assumed effectiveness.
+  * **Intervention:** Consolidation, FFF, and effectiveness are stored
+    separately, using GF's projected 2035 values. Our only consolidation
+    input (which the data tables call "fortifiability") holds the 2035
+    value. So in practice it is an intervention parameter, not a
+    property of the vehicle, and the current consolidation appears only
+    inside the baseline FFV.
+
+  Effective coverage depends only on the product consolidation ×
+  compliance, so how we split compliance between FFF and effectiveness
+  does not change the effective coverage of either scenario. The split
+  matters only for checking that the intervention fortifies at least as
+  much of the vehicle as the baseline does (intervention FFV ≥ baseline
+  FFV).
+
+  We propose to store consolidation, FFF, and effectiveness separately
+  for the baseline and for every intervention scenario (coverage is the
+  same in all scenarios). Each data source would be converted to these
+  components in a single step that works the same way for every
+  scenario. Baseline and intervention data would then be directly
+  comparable, and we could check data from different sources against
+  each other, as described :ref:`below
+  <lsff_2026_effective_coverage_consistency>`.
 
 Arms and scenarios
 ------------------
@@ -416,15 +442,148 @@ Vehicle fortification data
   fortifiable food people in different wealth quintiles are eating.
 * We sometimes have data showing that FFV (fortified fraction of
   vehicle) varies by wealth quintile, which makes sense if people in
-  different quintiles are getting their food from different sources. We
-  could encode this difference by stratifying either consolidation or
-  FFF (fortified fraction of fortifiable) by wealth quintile.
+  different quintiles are getting their food from different sources.
+  When it does, we decide which component the variation belongs to,
+  consolidation or FFF (fortified fraction of fortifiable), based on what
+  causes it. We also decide whether the intervention scenarios keep it,
+  since their components come from different data. For example, if
+  poorer households buy less industrially processed vehicle, the
+  variation is in consolidation, and an intervention that fortifies all
+  industrially processed vehicle would keep it. If poorer households buy
+  unfortified brands of an industrially processed vehicle, the variation
+  is in FFF, and an intervention that fortifies all brands would remove
+  it.
+
+  *Example (data as of 2026-12):* NFCMS reports that the FFV of bouillon
+  in Nigeria ranges from 0.52 in the poorest quintile to 0.70 in the
+  richest. Bouillon is essentially all industrially produced (GF's 2035
+  consolidation is 1.0), so this variation is in FFF, and the
+  intervention, with the same FFF in every quintile, removes it. Because
+  we currently assume a baseline effectiveness of 0 for bouillon, the
+  variation does not change baseline effective coverage.
+* When a source gives only compliance, we split it equally between FFF
+  and effectiveness, so that each equals
+  :math:`\sqrt{\text{compliance}}`, without rounding. We record this
+  split as an explicit choice for each scenario, with its reason, rather
+  than as an unstated default, so that it can be replaced when we have
+  better data, such as a survey FFV (see :ref:`below
+  <lsff_2026_combining_fortification_data>`).
 * In general, FFF may or may not vary by fortificant.
 * Sometimes we have fortificant-specific data for effectiveness,
   and sometimes we don't. Typically, we will assume that effectiveness
   is independent of wealth quintile.
 * Nutrient concentration obviously must depend on the fortificant, and
   it will never depend on wealth quintile.
+
+.. _lsff_2026_effective_coverage_consistency:
+
+Checking fortification data for consistency
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Data sources rarely report the four components of effective coverage
+directly. Instead, each source reports some combination of them. For
+example:
+
+* The Gates Foundation (GF) reports consolidation and compliance, both
+  current and projected.
+* Household surveys such as Nigeria's NFCMS report the fraction of
+  vehicle samples that are fortified, which estimates FFV.
+* GFDx reports a "percent fortified," which may be either FFV or FFF,
+  depending on whether the denominator is all of the vehicle or only the
+  industrially processed vehicle. We need to check the denominator for
+  each value we use.
+
+When two or more sources describe the same fortificant scenario, we can
+check whether they agree. If they do, we can combine them to get better
+estimates of the individual components.
+
+All four components are fractions in :math:`[0, 1]`, and FFV and
+compliance are products of them. This implies:
+
+.. math::
+    \text{FFV} &\le \min(\text{consolidation}, \text{FFF}), \\
+    \text{compliance} &\le \min(\text{FFF}, \text{effectiveness}),
+    \quad\text{and} \\
+    \text{consolidation} \times \text{compliance} &\le \text{FFV}.
+
+In particular, if both FFV and compliance are known, then
+
+.. math::
+    \text{FFV} \le \text{consolidation} \le \min\left(1,\ \frac{\text{FFV}}{\text{compliance}}\right).
+
+If FFV, consolidation, and compliance are all known, then the split of
+compliance is determined by the data rather than by assumption:
+
+.. math::
+    \text{FFF} = \frac{\text{FFV}}{\text{consolidation}},
+    \quad
+    \text{effectiveness} = \frac{\text{compliance}}{\text{FFF}},
+
+and the data are consistent only if both of these values lie between
+compliance and 1. Because our model assumes that an intervention only
+adds fortification, we also need intervention FFV ≥ baseline FFV and
+intervention effective coverage ≥ baseline effective coverage. When
+applying these checks, make sure the values being compared refer to
+the same year, so we don't compare current values with projected ones.
+
+Examples (data as of 2026-12):
+
+* **Nigeria wheat (iron):** GF gives consolidation 1.0 and current
+  compliance 0.63. NFCMS gives 0.447 as the fraction of wheat flour with
+  any level of fortification (an FFV). These values require
+  consolidation ≤ 0.447 / 0.63 ≈ 0.71, which contradicts GF's
+  consolidation of 1.0. Equivalently, they would imply FFF = 0.447,
+  which is less than compliance, and that is impossible. The sources
+  may define "fortified" differently or refer to different years, or
+  one of them may be wrong. Our model currently uses GF's values (FFV
+  0.79, effectiveness 0.79).
+* **Ethiopia wheat:** GF gives current consolidation 0.60 and
+  compliance 0.40. GFDx reports 65% fortified. If this were an FFV, it
+  would imply FFF = 0.65 / 0.60 > 1, so it must instead be a fraction
+  of industrially milled flour (an FFF), or else refer to a different
+  year. If it is an FFF, then effectiveness = 0.40 / 0.65 ≈ 0.62, and
+  FFV = 0.60 × 0.65 = 0.39. This is close to what the equal split gives
+  (FFF = effectiveness ≈ 0.63, FFV ≈ 0.38), and effective coverage is
+  the same either way.
+
+.. _lsff_2026_combining_fortification_data:
+
+Combining fortification data from different sources
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Here are some ways to use all the available data for a fortificant
+scenario, including when the sources disagree:
+
+* **Use the extra data to determine the split.** When FFV, consolidation,
+  and compliance are all available, use the formulas above to compute
+  FFF and effectiveness instead of splitting compliance equally.
+* **Estimate the components jointly.** Taking logarithms turns products
+  into sums, e.g., :math:`\log \text{FFV} = \log \text{consolidation} +
+  \log \text{FFF}`. Each source then gives a noisy measurement of a sum
+  of the log components. We can estimate the components by weighted
+  least squares on the log scale, with the constraint that each
+  component is at most 1. Alternatively, we can fit a small Bayesian
+  model with Beta priors on the components, which also gives us
+  uncertainty draws. We can give more weight to sources we consider
+  more reliable, such as direct measurements, and less weight to
+  modeled values or values from a different year. As an illustration,
+  fitting the three Nigeria wheat values above with equal weights
+  gives consolidation ≈ 0.89, FFF ≈ 0.56, and effectiveness = 1 (at
+  its upper bound). This implies effective coverage among vehicle
+  consumers of ≈ 0.50, compared with 0.79 × 0.79 ≈ 0.62 in the current
+  model.
+* **Stratify consistently.** When fortification data are stratified by
+  wealth quintile, the quintile values should be consistent with the
+  national value. We also need to decide which component the variation
+  between quintiles belongs to:
+
+  * If it belongs to consolidation (e.g., because poorer households buy
+    less industrially processed food), the variation carries over to
+    the intervention scenarios.
+  * If it belongs to FFF, the intervention removes it once FFF reaches
+    its target level.
+* **Record the resolution.** When sources conflict, record which values
+  we used and why, as we already do for other data decisions.
 
 Raw input data
 ++++++++++++++
