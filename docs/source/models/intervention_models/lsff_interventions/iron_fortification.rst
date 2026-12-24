@@ -152,7 +152,11 @@ iron or different intake levels in the population.
     - Effect is measured across multiple vehicles, as we could not find
       an effect size specific to bouillon. [Jalal-2023]_ reports an
       effect size of +6.22 (1.60--10.83) for condiments in general, but
-      we went with the more conservative effect from [Gera-2012]_.
+     we went with the more conservative effect from [Gera-2012]_.
+     
+     .. note::
+         there is a study that should soon publish a bouillon-specific effect size and we can use it as an external validation when it comes out, or update this effect size if the timing is right: the Condiment Micronutrient Innovation Trial (CoMIT) in northern Ghana, run by UC Davis and the University of Ghana (PIs Reina Engle-Stone and Seth Adu-Afarwuah).
+
 
 In addition to the effect sizes above, [Athe-2020]_ reports an effect
 size of +4.45 g/L (95% UI: 2.73--6.17) among pregnant women
