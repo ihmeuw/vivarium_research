@@ -307,8 +307,11 @@ on the :ref:`LSFF interventions page <lsff_intervention_models>`:
 * :ref:`Folic acid fortification <folic_acid_fortification>`
 * :ref:`Iron fortification <iron_fortification>`
 
-Common data needed in all scenarios
-+++++++++++++++++++++++++++++++++++
+Data needs beyond GBD
++++++++++++++++++++++
+
+The LSFF project is atypical among our simulation models in that it
+requires a large number of data inputs beyond what we can get from GBD.
 
 Certain data is needed for each fortificant scenario (including
 intervention, baseline, and zero scenarios). This section lists these
@@ -318,32 +321,97 @@ depend on the location and vehicle (the arm). The following table lists
 each data need and the additional variables it is (or may be) stratified
 by.
 
-.. list-table:: Data needs for each fortificant scenario
+Population stratifications:
+
+* population (pregnant people, WBPRA, or all), or more
+  generally,
+
+  * age
+  * sex
+  * pregnancy status
+
+
+.. list-table:: Non-GBD data needs
     :header-rows: 1
-    :widths: 20 40 40
 
     * - Category
       - Data needed by model
-      - Additional stratifications
-    * - Vehicle consumption data
-      - * coverage (% of population)
-        * intake per capita (g/day)
+      - Stratifications
+      - Needed where
+    * - `Effect sizes`_
+      - * iron effect sizes
+        * folic acid effect sizes
+      - * vehicle
+        * fortificant
+        * population
+      - The effect sizes for each nutrient are needed in all fortificant
+        scenarios for that nutrient
+    * - `Vehicle consumption data`_
+      - * vehicle coverage (% of population)
+        * vehicle intake per capita (g/day)
 
           * mean
           * standard deviation
-      - * population (pregnant people, WBPRA, or all), or more
-          generally,
-
-          * age
-          * sex
+      - * location
+        * vehicle
+        * population
         * wealth quintile
-    * - Vehicle fortification data
+      - All fortificant scenarios
+    * - `Folate consumption data`_
+      - * mean folate intake per capita (µg/day)
+      - * location
+        * population
+        * wealth quintile
+      - Folate scenarios (see folate page)
+    * - `Vehicle fortification data`_
       - * consolidation (% of vehicle)
         * FFF (% of fortifiable)
         * effectiveness (% of fortified)
         * nutrient concentration (ppm)
-      - * fortificant
+        * date when fortification started
+      - * location
+        * vehicle
+        * fortificant
         * wealth quintile
+      - All fortificant scenarios
+    * - `Partial fortification coverage`_ data
+      - * full fortification coverage
+        * any fortification coverage
+        * partial fortification coverage
+
+          * mean
+          * standard deviation
+      - * location
+        * vehicle
+        * population
+        * wealth quintile
+      - Any fortificant scenario in which we have data about partial
+        fortification coverage
+    * - `Burden disparities by wealth quintile`_
+      - * wealth quintile probabilities
+        * disparities between wealth quintiles for the following
+          measures:
+
+          * hemoglobin concentration
+
+            * mean
+            * standard deviation
+          * mean birth weight
+          * maternal disorders incidence rate
+          * births + stillbirths
+          * neural tube defect deaths
+      - * location
+        * population
+      - All locations except for those in which we don't have enough
+        data to stratify by wealth quintile (see DHS page)
+
+::
+
+  wealth_quintile_probabilities/
+  hemoglobin/mean_disparities/
+  hemoglobin/sd_disparities/
+  birth_weight_disparities/
+  maternal_disorders_incidence_disparities
 
 Note that not every possible stratification will apply to every data
 need in a category, and whether we stratify or not depends on what data
@@ -357,6 +425,9 @@ quantity the model cares about. In addition to calculating effective
 coverage from the quantities in the table, the parts of the model
 implemented as microsimulations can also use "`partial fortification
 coverage`_" data, described below.
+
+Effect sizes
+------------
 
 Vehicle consumption data
 ------------------------
@@ -387,23 +458,8 @@ Vehicle consumption data
   pages <lsff_2026_interventions>` for details about whether a
   particular pathway requires vehicle intake data.
 
-Partial fortification coverage
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-As noted when we defined :ref:`effective coverage
-<lsff_2026_effective_coverage_components>` above, effective coverage
-does not capture the fact that people can eat some fortified vehicle and
-some non-fortified vehicle. Since the Vivarium microsimulations model
-individual people, these models can handle this situation directly if
-given the following additional data:
-
-* Full fortification coverage (% of vehicle consumers who consume only
-  fortified vehicle)
-* Any fortification coverage (% of vehicle consumers who consume any
-  fortified vehicle)
-* Partial coverage mean and SD (mean and SD of % of consumed vehicle
-  that is fortified, for those where the vehicle they consume is
-  partially fortified)
+Folate consumption data
+-----------------------
 
 Vehicle fortification data
 --------------------------
@@ -425,6 +481,46 @@ Vehicle fortification data
   is independent of wealth quintile.
 * Nutrient concentration obviously must depend on the fortificant, and
   it will never depend on wealth quintile.
+
+Partial fortification coverage
+------------------------------
+
+As noted when we defined :ref:`effective coverage
+<lsff_2026_effective_coverage_components>` above, effective coverage
+does not capture the fact that people can eat some fortified vehicle and
+some non-fortified vehicle. Since the Vivarium microsimulations model
+individual people, these models can handle this situation directly if
+given the following additional data:
+
+* Full fortification coverage (% of vehicle consumers who consume only
+  fortified vehicle)
+* Any fortification coverage (% of vehicle consumers who consume any
+  fortified vehicle)
+* Partial coverage mean and SD (mean and SD of % of consumed vehicle
+  that is fortified, for those where the vehicle they consume is
+  partially fortified)
+
+These data describe how the fortified fraction of the vehicle is spread
+among consumers. The mean fraction of consumed vehicle that is fortified,
+over all consumers, is
+
+.. math::
+    \text{full} + (\text{any} - \text{full})
+    \times \text{partial coverage mean},
+
+which plays the role of :ref:`FFV <lsff_2026_ffv>` in the baseline
+effective coverage (ignoring differences in how much each consumer
+eats). When we have no partial coverage data, we set any = full = FFV and
+the partial mean to 0, so that each consumer eats either only fortified
+or only unfortified vehicle. When we do have partial coverage data
+(currently only for India rice, from HCES), they determine the baseline
+FFV, and consolidation × FFF should be consistent with them. Intervention
+scenarios do not use partial coverage data: the microsimulations add
+consumers who eat only fortified vehicle until the FFV reaches the
+intervention's consolidation × FFF.
+
+Burden disparities by wealth quintile
+-------------------------------------
 
 Raw input data
 ++++++++++++++
