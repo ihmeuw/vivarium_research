@@ -150,9 +150,19 @@ iron or different intake levels in the population.
     - +4.2 g/L (2.8--5.6)
     - [Gera-2012]_
     - Effect is measured across multiple vehicles, as we could not find
-      an effect size specific to bouillon. [Jalal-2023]_ reports an
+      an effect size specific to bouillon. [#]_ [Jalal-2023]_ reports an
       effect size of +6.22 (1.60--10.83) for condiments in general, but
       we went with the more conservative effect from [Gera-2012]_.
+
+.. [#]
+
+    There is a study that should soon publish a bouillon-specific effect
+    size and we can use it as an external validation when it comes out,
+    or update this effect size if the timing is right: the Condiment
+    Micronutrient Innovation Trial (CoMIT) in northern Ghana
+    [Engle-Stone-2024]_, run by UC Davis and the University of Ghana
+    (PIs Reina Engle-Stone and Seth Adu-Afarwuah). The trial's homepage
+    is https://bouillon.ucdavis.edu/
 
 In addition to the effect sizes above, [Athe-2020]_ reports an effect
 size of +4.45 g/L (95% UI: 2.73--6.17) among pregnant women
@@ -170,10 +180,6 @@ interesting comparison for our results.
     later, a normal distribution could be appropriate for all of the
     above effect sizes (although some have slightly asymmetric
     uncertainty intervals).
-
-.. note::
-
-    There is a study that should soon publish a bouillon-specific effect size and we can use it as an external validation when it comes out, or update this effect size if the timing is right: the Condiment Micronutrient Innovation Trial (CoMIT) in northern Ghana, run by UC Davis and the University of Ghana (PIs Reina Engle-Stone and Seth Adu-Afarwuah).
 
 .. note::
 
@@ -426,6 +432,17 @@ References
     1. PMID: `39899434 <https://pubmed.ncbi.nlm.nih.gov/39899434/>`_;
     PMCID: PMC12647971.
 
+.. [Engle-Stone-2024]
+    Engle-Stone R, Wessells KR, Haskell MJ, Kumordzie SM, Arnold CD,
+    Davis JN, Becher ER, Fuseini AD, Nyaaba KW, Tan X, Adams KP, Lietz
+    G, Vosti SA, Adu-Afarwuah S. Effect of multiple
+    micronutrient-fortified bouillon on micronutrient status among women
+    and children in the Northern Region of Ghana: Protocol for the
+    Condiment Micronutrient Innovation Trial (CoMIT), a community-based
+    randomized controlled trial. PLoS One. 2024 May 6;19(5):e0302968.
+    https://doi.org//10.1371/journal.pone.0302968. PMID: `38709803
+    <https://pubmed.ncbi.nlm.nih.gov/38709803/>`_; PMCID: PMC11073681.
+
 .. [Gera-2012]
     Gera T, Sachdev HS, Boy E. Effect of iron-fortified foods on
     hematologic and biological outcomes: systematic review of randomized
@@ -465,4 +482,4 @@ References
     of Reproductive Age in India. Matern Child Nutr. 2026
     Jul;22(3):e70181. https://doi.org/10.1111/mcn.70181. PMID: 42634923;
     PMCID: `PMC13501248
-    <https://pmc.ncbi.nlm.nih.gov/articles/PMC13501248/>`.
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC13501248/>`_.
