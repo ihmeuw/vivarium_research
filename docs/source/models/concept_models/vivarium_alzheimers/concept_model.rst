@@ -1525,3 +1525,23 @@ those who were never treated.
       converges. Rebuild the artifacts with it and rerun.
     - Next model run
 
+5.3 Model Archiving
+------------------------
+
+The phase 2 archived model is the model 16.0 production run. See the
+:ref:`model runs table <2025_alzheimers_model_runs_table>` for its
+specification.
+
+.. list-table:: Final model run
+  :header-rows: 0
+
+  * - Run
+    - 16.0
+  * - Artifacts
+    - ``/mnt/team/simulation_science/pub/models/vivarium_csu_alzheimers/artifacts/model13.0/``
+  * - Results
+    - ``/mnt/team/simulation_science/pub/models/vivarium_csu_alzheimers/results/model16.0/model_spec/2026_11_18_10_15_08``
+  * - Results date
+    - November 2026
+  * - Final CSVs
+    - ``/mnt/team/simulation_science/pub/models/vivarium_csu_alzheimers/results/final_csvs/2026_11_19``
