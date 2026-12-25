@@ -152,16 +152,16 @@ iron or different intake levels in the population.
     - Effect is measured across multiple vehicles, as we could not find
       an effect size specific to bouillon. [Jalal-2023]_ reports an
       effect size of +6.22 (1.60--10.83) for condiments in general, but
-     we went with the more conservative effect from [Gera-2012]_.
-     
-     .. note::
-         there is a study that should soon publish a bouillon-specific effect size and we can use it as an external validation when it comes out, or update this effect size if the timing is right: the Condiment Micronutrient Innovation Trial (CoMIT) in northern Ghana, run by UC Davis and the University of Ghana (PIs Reina Engle-Stone and Seth Adu-Afarwuah).
-
+      we went with the more conservative effect from [Gera-2012]_.
 
 In addition to the effect sizes above, [Athe-2020]_ reports an effect
 size of +4.45 g/L (95% UI: 2.73--6.17) among pregnant women
 specifically, irrespective of vehicle, but we are not currently using
 this effect size in our model.
+
+Also, [Luo-2026]_ simulates the impact of iron fortification on
+hemoglobin and anemia among WRA in India, which could provide an
+interesting comparison for our results.
 
 .. note::
 
@@ -173,16 +173,21 @@ this effect size in our model.
 
 .. note::
 
+    There is a study that should soon publish a bouillon-specific effect size and we can use it as an external validation when it comes out, or update this effect size if the timing is right: the Condiment Micronutrient Innovation Trial (CoMIT) in northern Ghana, run by UC Davis and the University of Ghana (PIs Reina Engle-Stone and Seth Adu-Afarwuah).
+
+.. note::
+
     [Dorbu-2026]_ also reports a dose-response effect size of iron
     fortification on hemoglobin (in section 3.12): "For each 1 mg/day
     increase in fortification iron consumed, the mean change in
     hemoglobin increased by 0.194 g/L on average (95% CrI 0.009,
     0.446)." It may be desirable to replace the binary effect sizes
-    above with this dose-response relationship. However, this is a
-    significant change in modeling strategy that will require
-    substantial model updates, so we have not yet prioritized it. It may
-    be worth doing a back-of-the-envelope calculation to estimate how
-    this alternative strategy would compare to our current results.
+    above with this dose-response relationship, which is used in
+    [Luo-2026]_. However, this is a significant change in modeling
+    strategy that will require substantial model updates, so we have not
+    yet prioritized it. It may be worth doing a back-of-the-envelope
+    calculation to estimate how this alternative strategy would compare
+    to our current results.
 
 Maternal disorders
 ------------------
@@ -418,7 +423,7 @@ References
     Fortification Among Women of Childbearing Age: A Literature Review
     and Bayesian Meta-Analysis. Matern Child Nutr. 2026
     Mar;22(1):e13801. https://doi.org/10.1111/mcn.13801. Epub 2025 Feb
-    3. PMID: `39899434 <https://pubmed.ncbi.nlm.nih.gov/39899434/>`_;
+    1. PMID: `39899434 <https://pubmed.ncbi.nlm.nih.gov/39899434/>`_;
     PMCID: PMC12647971.
 
 .. [Gera-2012]
@@ -452,3 +457,12 @@ References
     https://doi.org/10.1016/j.advnut.2025.100567. Epub 2025 Dec 4. PMID:
     `41352484 <https://pubmed.ncbi.nlm.nih.gov/41352484/>`_; PMCID:
     PMC12796936.
+
+.. [Luo-2026]
+    Luo H, Lambert E, Hu X, Chadha M, Romaña DL, Arabi M, Pachón H.
+    Quantifying the Potential Impact of Food Fortification on Iron
+    Intake, Hemoglobin Concentration and Anemia Prevalence Among Women
+    of Reproductive Age in India. Matern Child Nutr. 2026
+    Jul;22(3):e70181. https://doi.org/10.1111/mcn.70181. PMID: 42634923;
+    PMCID: `PMC13501248
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC13501248/>`.
