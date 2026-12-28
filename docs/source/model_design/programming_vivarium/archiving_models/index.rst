@@ -27,7 +27,7 @@
 Archiving Models
 ================
 
-The instructions for archiving a simulation model have moved to the `Archiving
+Upon project completion, it is best practice to archive the simulation code, environments, and input data such that the model can be viewed and replicated in its exact original version in the future if needed. Instructions for archiving a simulation model can be found here: `Archiving
 a Vivarium Simulation Model Repository
 <https://hub.ihme.washington.edu/spaces/SSE/pages/229282235/Archiving+a+Vivarium+Simulation+Model+Repository>`_
 Hub page.
