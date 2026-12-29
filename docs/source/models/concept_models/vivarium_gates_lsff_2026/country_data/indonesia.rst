@@ -25,23 +25,30 @@ Coverage
 
 SUSENAS is Indonesia's National Socio-Economic Survey, run twice a year by
 BPS-Statistics Indonesia. :ref:`Coverage <lsff_2026_coverage>` values come from
-the Consumption Expenditure of Population of Indonesia March 2025 report, which
-records which foods households consumed in the past week [BPS-SUSENAS-2025]_.
+the SUSENAS results published in the Consumption Expenditure of Population of
+Indonesia March 2025 report, which records which foods households consumed in
+the past week [BPS-SUSENAS-2025]_.
 The coverage values are not stratified by wealth quintile, sex, or age group, so
 we use the same coverage values for all populations in our model.
 
 .. note::
 
+  As of 2026-12-29, IHME is working on getting access to the SUSENAS microdata.
+  Access may take a while, so we are proceeding with the published report values
+  for now.
+
+.. note::
+
   The values for wheat differ between the SUSENAS March 2025 report and the
-  Gates Foundation sheet. One possible reason is that the Gates Foundation
-  provides a single number for wheat flour together with wheat flour products,
-  while the SUSENAS report separates wheat flour from individual wheat flour
-  products. In Indonesia, retail flour is only a small part of the wheat eaten;
-  most wheat is consumed as noodles, bread, biscuits, and fried foods. Without
-  the microdata to look at all of these wheat products, we can't get an
-  accurate number of households eating wheat flour and its products from this
-  report. As a result, the SUSENAS coverage value is lower than the value the
-  Gates Foundation provided.
+  Gates Foundation sheet shared on 2026-09-30. One possible reason is that the
+  Gates Foundation provides a single number for wheat flour together with wheat
+  flour products, while the SUSENAS report separates wheat flour from individual
+  wheat flour products. In Indonesia, retail flour is only a small part of the
+  wheat eaten; most wheat is consumed as noodles, bread, biscuits, and fried
+  foods. Without the microdata to look at all of these wheat products, we can't
+  get an accurate number of households eating wheat flour and its products from
+  this report. As a result, the SUSENAS coverage value is lower than the value
+  the Gates Foundation provided.
 
 Usual intake of the vehicle
 ---------------------------
@@ -57,11 +64,6 @@ vehicle requirement divided by the population. The values reported in the
 landscape analysis are not stratified by wealth quintile, sex, or age group, so
 we use the same mean vehicle intake values for all populations in our model.
 
-.. note::
-
-  The mean vehicle intake value for wheat reported in the landscape analysis is
-  lower than the value reported by the Gates Foundation.
-
 Standard deviation
 ~~~~~~~~~~~~~~~~~~
 
@@ -74,15 +76,14 @@ have two options for estimating the distribution from other sources.
    :ref:`India <lsff_2026_india_data>` for rice and to
    :ref:`Ethiopia <lsff_2026_ethiopia_data>` for wheat. Although these
    countries are the closest match, intake of both vehicles is much higher in
-   Indonesia than in the proxy countries. This option assumes that the
-   distribution of intake for each vehicle is similar in Indonesia and the
-   proxy country.
+   Indonesia than in the proxy countries. This option assumes that the spread
+   of intake relative to the mean for each vehicle is similar in Indonesia and
+   the proxy country.
 
 2. **2014 Total Diet Study.** The Total Diet Study (Studi Diet Total) reported
    consumption data, including means and standard deviations
    [MoH-SDT-2014]_. The data were collected over 10 years ago, and so using
-   this option assumes that the distribution of intake hasn't changed since
-   then.
+   this option assumes that the spread of intake hasn't changed since then.
 
 Folate intake
 -------------
@@ -95,10 +96,6 @@ age group.
 
 Fortification
 -------------
-
-We normally use values provided by the Gates Foundation for our baseline
-fortification inputs, including fortifiability, but the Gates Foundation doesn't
-provide a fortifiability value for rice in Indonesia.
 
 The Food Fortification Initiative (FFI) was established in 2002 and helps
 country leaders plan, implement, and monitor fortification of industrially
@@ -116,12 +113,6 @@ These values are based on information from industry reports, country staff,
 national partners, milling associations, nongovernmental organizations, the
 private sector, and UN agencies [FFI-Methodology-2023]_. The exact source used
 for a specific country's values is unknown.
-
-.. note::
-
-  The FFI fortifiability value for wheat matches the value provided by the
-  Gates Foundation, which suggests the FFI value for rice may be similarly
-  representative.
 
 References
 ++++++++++
