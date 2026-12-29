@@ -49,7 +49,7 @@ This document describes what happens to cost estimates after they have been
 extracted from the literature: how they are standardized into comparable units,
 how they are pooled into a single estimate per intervention, and how that estimate
 becomes a cost that can be integrated into the
-:ref:`MNCNH Portfolio simulation <2024_concept_model_vivarium_mncnh_portfolio>`
+:ref:`MNCNH Portfolio simulation <2024_concept_model_vivarium_mncnh_portfolio>`.
 The companion document,
 :ref:`MNCNH Portfolio Costing Literature Review <costing_lit_review_vivarium_mncnh_portfolio>`,
 covers the search strategy, the cost taxonomy, and the extraction sheet. We suggest you read 
@@ -76,6 +76,14 @@ Please follow the steps below to ensure consistent and accurate processing of co
 **Step 2**
    Summarize the data sources for each cost category estimate (if reported by
    a given included study) in the Excel sheet linked `here <https://uwnetid.sharepoint.com/:x:/r/sites/ihme_simulation_science_team/_layouts/15/Doc.aspx?sourcedoc=%7B4FC73C66-8D1E-49CC-904B-8CC74C111EF1%7D&file=mncnh_costing_extraction_summary.xlsx&action=default&mobileredirect=true&share=cQpmPMdPHo3MSZBLjMdMER7xEgUDA-Jn1arthdXOR8lOElQFBg>`__.
+   By doing this, we can track how specific values are informed in included
+   studies (particularly for those studies that use modeled as opposed 
+   to empirically observed costs) and ensure that we do not have duplicate 
+   entries for the same cost category value (e.g., multiple included studies
+   might independently report product cost from a single source such as the UNICEF
+   Supply Catalog). This step is also important for tracking how each raw extracted
+   estimate needs to be translated into a standardized format of cost per individual
+   treated (more on this in the next step).
 
 **Step 3**
    Manually process the input data for MR-BRT:
@@ -93,7 +101,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
        not report total cost by category, but instead report a total cost and
        tell us which categories were included in that total (e.g., total
        treatment cost of $N, which includes product, personnel, and
-       infrastructure costs). We are interested in using the finest possible
+       infrastructure costs). We are interested in using the most-detailed-as-possible
        data. If a study reports both cost category estimates and a total cost
        estimate, **only use the cost category estimates** so that we do not
        double-count.
@@ -112,7 +120,7 @@ Please follow the steps below to ensure consistent and accurate processing of co
        of a regression analysis conducted by modelers). While we want to
        maximize the amount of primary, observed data in our meta-regressions,
        it is helpful to include modeled costs too, given limited data
-       availability. We therefore include an ``modeled_vs_observed`` column in
+       availability. We therefore include a ``modeled_vs_observed`` column in
        the input dataset. It has not yet been determined how we will use this
        column. With MMS, we tested several methods: model fit did not improve
        (and even worsened) when filtering to observed costs only, and using the
@@ -126,30 +134,25 @@ Please follow the steps below to ensure consistent and accurate processing of co
       - **Location** (which we will likely use as a covariate in our models),
         e.g., a study that reports separate costs for three countries or
         regions.
+      - **Year**, i.e., the year in which the cost data were collected or reported.
+        Note: there are three types of 'year': the publication year (in the study ID),
+        the year the cost data were collected (``data_year``), and the yearthe costs
+        were reported (``currency_year``).
       - **Other stratifications**, e.g., a study that reports the unit costs of
         three different formulations of IV iron. Please include each of these
         estimates in their own row, but record the details in the ``addit_stratification``
         column. These other potential stratifications may include facility type (e.g., NGO-run vs.
         government-run) and rurality.
 
-   vii. Once the data have been processed, save them as a CSV in
+   vi. Once the data have been processed, save them as a CSV in
         ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt``.
         This can be done from the command line (e.g., download and save the CSV
         to your homes directory on the cluster, then use ``mv`` to move it to
         the team drive). Follow the naming convention for each intervention
         CSV: ``mncnh_costing_extraction_{intervention}.csv``. 
         Please update the README file in the same directory accordingly.
-
-Below is an example of what the final CSV should look like.
-
-       .. csv-table:: Example rows from the processed IFA input data
-          :header: study,intervention_​name,total_​cost,standard_​error,location,currency_​type,currency_​year,product_​cost_​included,...,infrastructure_​cost_​included,modeled_​vs_​observed,addit_​stratification
-
-          zeng_2009,ifa,8.8,0,china,USD,2007,1,...,0,observed,
-          pandav_1998,ifa,3.6,0,india,INR,1995,1,...,1,observed,
-          kashi_2019,ifa,12.98,0,pakistan,USD,2016,0,...,0,modeled,
-          shaheen_2015,ifa,3.09,0,bangladesh,USD,2013,0,...,0,observed,facility type (NGO run CNC)
-          ...,...,...,...,...,...,...,...,...,...,...,...
+        See ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt\iron_int_costs.csv``
+        as an example of the expected format for the processed CSV.
 
 Meta-regression analysis with MR-BRT 
 ------------------------------------

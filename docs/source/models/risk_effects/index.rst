@@ -9,3 +9,10 @@ Risk Effects Models
    :glob:
 
    */index
+
+Here is the template for creating a new risk effects model document:
+
+.. toctree::
+   :maxdepth: 1
+
+   ../templates/risk_effects_template

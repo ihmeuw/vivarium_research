@@ -155,9 +155,6 @@ We will track postpartum hemorrhage
 deaths to calculate YLLs, and we will track incident cases by severity to calculate
 YLDs.
 
-Assumptions and Limitations
-+++++++++++++++++++++++++++
-
 Cause Model Diagram
 +++++++++++++++++++
 
@@ -310,7 +307,7 @@ picked between the logical bounds (0 and the YLDs for 500mL-1L).
 Data table
 ++++++++++
 
-The following table shows the data needed from GBD for these
+The following table shows the data needed from GBD and elsewhere for these
 calculations.
 
 .. note::
@@ -375,7 +372,7 @@ calculations.
       - Units are total births (live or still) per person-year
     * - ASFR
       - Age-specific fertility rate
-      - get_covariate_estimates: coviarate_id=13
+      - get_covariate_estimates: covariate_id=13
       - Assume lognormal distribution of uncertainty. Units in GBD are
         live births per person, or equivalently, per person-year.
     * - SBR
