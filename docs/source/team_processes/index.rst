@@ -9,4 +9,4 @@ This section contains general information on best practices and team processes f
 .. toctree::
    :maxdepth: 1
    
-   model_releases_and_concept_model_documents/index
+   model_releases/index
