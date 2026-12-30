@@ -1690,7 +1690,12 @@ Wave III
       This model should include standard and modified SQ-LNS effects (and stratify results accordingly), utilize the evenly distributed population component, and results should be stratified by subnational location.
 
       This run is to resolve an issue for Ethiopian results in model 17.0 in which data were scrambled across subnational locations (`see details here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/blob/fea37d5913dca2a65c814decbe3a457d383913b6/emulator/sqlns_targeting/artifact_data_checks.ipynb>`__). New custom data was generated based on an updated Ethiopian artifact without this issue (`see PR here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/pull/207>`__ and `here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/pull/212>`__) and updated in the simulation repo (`see PR here <https://github.com/ihmeuw/vivarium_gates_nutrition_optimization_child/pull/197>`__ and `here <https://github.com/ihmeuw/vivarium_gates_nutrition_optimization_child/pull/198>`__). Notably, these runs will be performed in 2026 almost two years after model 17.0 and the exact environments used to run model 19.0. The vivarium framework updates will be present in model 19.0 (Ethiopian production runs), but not for model 17.0 (most recent production runs for Pakistan and Nigeria). We have performed V&V on the framework updates (see summary for model run V3.0), but there is one additional important difference to note as a result of these updates: Model 19.0 will use the multiplicative rate-to-probability conversion and model 17.0 will use the multiplicative. This results in model 19.0 NOT having the overestimation of child mortality that is observed in model 17.0
-
+  * - 20.0
+    - GBD 2023 and Adding Kenya JKUAT Runs
+    - Baseline and MMS+BEP
+    - Baseline, 18 (Baseline with SQ-LNS); 13 (SAM + Targeted MAM), and 15 (SAM + Targeted MAM + SQLNS)
+    - National runs for all 4 locations
+    - Standard SQ-LNS effects only
 
 
 .. list-table:: Output specifications
@@ -1814,6 +1819,18 @@ Wave III
       5. Stunting state person time stratified by SQ-LNS coverage
     - * Age strata of 0-6 months, 6-18 months, 18-60 months
       * Results specific to subnational location (in the same manner as model 17.0)
+  * - 20.0
+    - 1. Deaths and YLLs (cause-specific)
+      2. YLDs (cause-specific)
+      3. Cause state person time
+      4. Cause state transition counts
+      5. Stunting state person time
+      6. Wasting state person time
+      7. Underweight state person time
+      8. Wasting transition counts 
+    - * Age group
+      * Sex
+      * National location
 
 
 .. list-table:: Verification and validation tracking
@@ -1924,7 +1941,12 @@ Wave III
   * - 19.0
     - Re-run model 17.0 V&V for updated Ethiopian locations
     - 
-
+  * - 20.0
+    - * Verify national GBD cause models - YLDs, YLLs, mortality, incidence, prevalence
+      * Verify national CGF risk exposures and effects
+      * Verify national antenatal intervention effects
+      * Verify national child intervention effects
+    - * 
 
 
 .. list-table:: Outstanding V&V issues
