@@ -20,4 +20,5 @@ To get started adding new documentation, check out our
    :glob:
 
    onboarding_resources/index
+   team_processes/index
    glossary/index
