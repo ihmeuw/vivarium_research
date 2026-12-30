@@ -1887,8 +1887,8 @@ Wave III
   * - 18.0
     - * Confirm that results for production runs match expected outputs
     - * An issue with artifact data used for subnational locations in Ethiopia was identified that necessitates a rerun (`see details here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/blob/fea37d5913dca2a65c814decbe3a457d383913b6/emulator/sqlns_targeting/artifact_data_checks.ipynb>`__)
-      * Potential issue with mean draw systematically overestimating baseline parameters is expected (TODO: update with notebook demonstrating this issue)
-      * TODO: update with links to general V&V notebooks for this run
+      * `There is a systematic overestimation of GBD cause burden <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/blob/data_prep/verification_and_validation/child_model/viv4.0_risk_and_cause_checks_mean_draw_MODEL_18.ipynb>`__. This is expected to be caused by the exponential rather than multiplicative rate to probability conversion (issue is not present in the model 18 version run in 2026 after this change was made to the underlying vivarium framework)
+      * There is an issue in which the targeted SQ-LNS intervention results in 100% received exposure in the 18-59 month age group (SQLNS effects on stunting applied universally to targeted and untargeted locations for this age group). `See demonstration of this issue here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/pull/272>`__
   * - V1.0
     - * Confirm baseline scenario cause burden and CGF risk exposures meets GBD expectation
     - Look good (link to follow), but still have more checks to perform in subsequent runs
@@ -1954,3 +1954,7 @@ Wave III
     - The ``load_mam_treatment_rr`` function (`defined here <https://github.com/ihmeuw/vivarium_gates_nutrition_optimization_child/blob/2c0bc125fe14967700f1019c40d25d48faaa84c7/src/vivarium_gates_nutrition_optimization_child/data/loader.py#L1355>`__) calculates the RR based on durations rather than rates. These are not equivalent when E_MAM != 1. We should update this equation to use treated/untreated transition rates provided in the custom data input file rather than the durations. However, when informing the currently named ``mam_tx_duration`` and ``mam_ux_duration`` variables as rates rather than durations, it requires us to either (1) switch all instances of ``mam_ux_duration`` to ``mam_tx_duration`` and vise versa, OR (2) add a line where rr = 1/rr. Note that this does not apply for the ``load_sam_treatment_rr`` function as this equation does not use the transitions rates directly and is only a function of the ``E_SAM`` parameter.
     - Engineers to address prior to JKUAT runs (acceptable limitation for targeted SQ-LNS runs). Note that a fix to this issue was implemented in the inpatient SAM simulation that was forked from this simulation
     - TBD
+  * - There is an issue in which the targeted SQ-LNS intervention results in 100% received exposure in the 18-59 month age group (SQLNS effects on stunting applied universally to targeted and untargeted locations for this age group). `See demonstration of this issue here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/pull/272>`__
+    - Targeted SQ-LNS intervention implementation was written to apply to ``sqlns_coverage==covered``, but should apply to ``sqlns_coverage.isin(['covered','recieved'])``
+    - Engineers to update
+    - Does not apply to standard JKUAT runs (which are national-level only), but should be updated before Osoti's subnational runs and in advance of future NO publication runs
