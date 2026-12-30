@@ -44,13 +44,13 @@ Releases follow a standard, structured model approach, as outlined below.
 
 Some general rules followed for releases include:
 
-#. Releases and model runs generally follow this naming convention:
+1. Releases and model runs generally follow this naming convention:
 
-  #. Releases are named according to the topic of the release. An example of a release name is "PPH and EMOTIVE".
-  #. Model runs are also named according to the topic of the run. An example of a model run name is "PPH split at <300".
-  #. Bugfix runs are assigned numbers following the model run name, such as "PPH split at <300 bugfix 1".
+  a. Releases are named according to the topic of the release. An example of a release name is "PPH and EMOTIVE".
+  b. Model runs are also named according to the topic of the run. An example of a model run name is "PPH split at <300".
+  c. Bugfix runs are assigned numbers following the model run name, such as "PPH split at <300 bugfix 1".
   
-#. Generally, there should not be runs outside of a current release. If new items arise, the run should either be added to the release formally in the model tracker, or a Jira ticket should be made and the run will be prioritied after the release.
+2. Generally, there should not be runs outside of a current release. If new items arise, the run should either be added to the release formally in the model tracker, or a Jira ticket should be made and the run will be prioritied after the release.
 
 
 .. _concept_model_documents:
