@@ -183,7 +183,7 @@ Helpful resources
     - Description
   * - `MR-BRT documentation <https://mrtool.readthedocs.io/en/latest/index.html>`__
     - Documentation for ``mrtool``, the Python package that implements MR-BRT
-  * - :ref:`Meta-analyses and meta-regressions (Vivarium Research) <meta_analyses_and_meta_regressions>`
+  * - :ref:`Meta-analyses and meta-regressions on Vivarium Research <meta_analyses_and_meta_regressions>`
     - Vivarium Research page on meta-analyses and meta-regressions 
   * - `Health Metrics Toolbox <https://scicomp-docs.ihme.washington.edu/msca/book/current/01-introduction.html>`__
     - IHME learning resource on meta-regression and MR-BRT 
