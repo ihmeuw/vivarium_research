@@ -160,17 +160,17 @@ Meta-regression analysis with MR-BRT
 Why MR-BRT?
 +++++++++++
 
-MR-BRT (Meta-Regression with Bayesian priors, Regularization, and Trimming) is a mixed-effects modeling tool developed by IHME that we are using to conduct our meta-regression analysis for each intervention in our portfolio.
+MR-BRT (Meta-Regression with Bayesian priors, Regularization, and Trimming) is a mixed-effects modeling tool 
+developed by IHME that we are using to conduct our meta-regression analysis for each intervention in our portfolio.
 It is typically used at IHME for calculating relative risks for the GBD, but we are applying it for use in a costing context.
-It is well-suited for our input data, for which each intervention has a relatively small number of studies with one or more rows of costs each, reporting different combinations of cost categories and other stratifications.
-Through the inclusion of fixed effects and random effects in our models, MR-BRT can account for both between-study and within-study variation among input costs annd allow us to predict costs for each cost category with uncertainty.
+It is well-suited for our input data, for which each intervention has a relatively small number of studies with one or
+more rows of costs each, reporting different combinations of cost categories and other stratifications.
+Through the inclusion of fixed effects and random effects in our models, MR-BRT can account for both between-study and 
+within-study variation among input costs annd allow us to predict costs for each cost category with uncertainty.
 
-
-
-.. todo:: 
-
-  Explain what MR-BRT is and why it was chosen for this meta-regression analysis.
-  We tried ST-GPR, but decided against it (for now), so explain that decision process here. 
+We considered using ST-GPR (Spatio-Temporal Gaussian Process Regression; another modeling tool developed at IHME) for this analysis, 
+but ultimately decided against it (for now) due to the relatively small number of studies available for each intervention.
+If our input data allowed it, we might consider using ST-GPR in the future to better capture how costs vary over time.
 
 Helpful resources
 +++++++++++++++++
@@ -191,31 +191,104 @@ Helpful resources
 Using MR-BRT 
 ++++++++++++
 
-.. todo:: 
+Below are the steps we follow for our meta-regression analysis using MR-BRT: 
 
-  - Outline current process of how we use our intervention input data: 
+1. Standardize all rows in input data to USD 2026 using the IHME currency conversion script. The
+   resulting dataset is saved as ``def_output_20260122 - VEN fix.dta`` in
+   ``R:\team\simulation_science\pub\models\vivarium_gates_mncnh\data\vivarium_gates_mncnh_costing\mrbrt``.
+   When we read in the input data, we inflate each row to 2026 values in the local currency using the IHME GDP deflator 
+   and then convert to USD using the 2026 exchange rate.
 
-      (1) standardize all rows to USD 2026,
-      currently keeping models intervention-specific as opposed to pooling across interventions
-      (although this may likely change in the future, given sparse data for some interventions as well as expectation that some cost categories will be similar across certain interventions).
-      (2) Set up MR-BRT model with log-transformed total cost, intercept forced through 0, standard error set as near to 0 as possible.
-      (3) Add study covariate (fixed effect of SDI).
-      (4) Run model and review results for similarity to input data and face validity (using both tables and figures).
+2. Set up and run the simplest MR-BRT model possible: 
 
-  - Describe how we go to our current model structure via testing with MMS (then subsequently IFA and IV iron). 
+    .. math::
+
+       c_{ij} = \sum_k \beta_k x_{ijk} + \epsilon_{ij}, \qquad \beta_k \geq 0
+
+  where: 
+  
+  - :math:`c_{ij}` is the cost of row :math:`j` of study :math:`i` in 2026 USD.
+  - :math:`x_{ijk}` is 1 if the row includes cost category :math:`k`, 0 if not. 
+  - :math:`\beta_k` is then the cost of category :math:`k`, and the model cost of a row is the sum
+    of the :math:`\beta_k` values for its included categories. 
+  - :math:`\epsilon_{ij}` is the error term.
+  - We constrain :math:`\beta_k` to be greater than 0 to ensure that all cost category values are non-negative.
+
+  This simple version of the meta-regression has the following limitations: 
+
+    - We do not account for uncertainty in the input data. Every row is treated as having a standard error of 1. 
+      This means that all rows are weighted equally in the meta-regression, regardless of how confident we are in 
+      the accuracy of each row's cost estimate. Additionally, we do not have a study-level effect, so we treat every 
+      row as independent, even if multiple rows come from the same study; this means an included study with many input 
+      rows will have more weight than studies with fewer rows.
+    - We include both observed and modeled costs from the literature review, without filtering to observed costs only. 
+      This may introduce bias if modeled costs systematically differ from observed costs or are based on assumptions as 
+      opposed to empirical evidence.
+    - We collapse the costs into 4 categories, instead of 6: administrative, training, and infrastructure costs are 
+      combined into one 'admin' category. The other 3 categories are product, personnel, and distribution. 
+    - We do not consider explanatory variables which may account for variation in costs across studies or rows, such as 
+      location-specific socioeconomic factors like SDI or GDP per capita (which likely influence personnel costs), or 
+      rurality (which may influence distribution costs).
+
+3. Depending on what our input data allows, we may make the following changes (in the stated order) to the simple model 
+described above: 
+
+  - If there are sufficient observed costs such that each of the 4 categories (product, personnel, distribution, admin) 
+    are represented by at least one row, we can filter the input data to observed only.
+  - If there are sufficient observed costs such that each of the 3 admin categories are represented, we can un-collapse 
+    these and calculate beta-coefficients for all 6 categories (product, personnel, distribution, admin, training, infrastructure).
+  - After making the above adjustments, if there are more than 2 rows of different locations for personnel costs, we may
+    include location-specific socioeconomic factors (e.g., SDI, GDP per capita) as covariates to account for variation in 
+    personnel costs. Below is a description of how we could go about incorporating these covariates into the model:
+
+     a. First, pull from GBD the explanatory variables of interest, such as SDI (GBD 2023 ID 881), GDP per capita
+        (GBD 2023 ID 851), or median household consumption (GBD 2025 ID 2663). When pulling these from GBD, use the `locaton` column
+        from the cost data and map to a GBD location (i.e., either a country or group of countries, such as World Bank low income)
+        and the `data_year` column to ensure the covariate corresponds to the year the cost was observed.
+
+     b. Next, merge the GBD data with the cost data, such that each row in our cost data has a column (e.g., `sdi`) with the
+        corresponding value from the GBD data.
+
+     c. Finally, we can incorporate the covariate into our model. For example, if we are including SDI as a covariate for
+        personnel costs, the model equation would be:
+
+       .. math::
+
+         c_{ij} = \sum_k \beta_k x_{ijk} + \gamma x_{ij,\text{personnel}} (\text{SDI}_{ij} - \text{SDI}_{\text{ref}}) + \epsilon_{ij}
+
+      where: 
+
+      - :math:`\gamma` is the coefficient for the SDI covariate and has no bound, so its effect can be either positive or negative
+        (i.e., increase or decrease personnel cost).
+      - :math:`\text{SDI}_{ij}` is the SDI value for row :math:`i` and cost category :math:`j`.
+      - :math:`\text{SDI}_{\text{ref}}` is the reference SDI value. It could be calculated as the mean SDI value across all
+        personnel rows in the dataset, or set to a specific value of interest, such as the SDI value for a particular location-year.
+
+4. Once we have successfully run the MR-BRT model, there are a few different ways we can validate our results, outlined below:
+
+    - *Model fit diagnostics*: We can examine our model fit by looking at residuals and RMSE values (a larger RMSE indicates poorer fit).
+    - *Robustness checks*: We can assess the robustness of our model by performing sensitivity analyses, such as excluding certain studies
+      and observing how these changes affect the model outputs. If we can predict a study's rows accurately using a model fitted without 
+      that study, it indicates that our model has good predictive performance and is not overly reliant on any single study.
+    - *External validation*: We can compare our model outputs to the raw input data as well as external data sources, such as costs
+      estimated by other costing tools.
+
 
 Outstanding questions
 +++++++++++++++++++++
 
-.. todo:: 
+Below are some outstanding questions related to our current meta-regression analyses:
 
-  List any outstanding questions related to our current meta-regression analyses, e.g.:
-
-    - Are there additional covariates that should be included in the model? (SDI, rurality, facility type)
-    - If we add more covariates, which covariates will be most relevant to which cost categories in which interventions? 
-    - Should we pool data across interventions for certain cost categories? Which categories and which interventions? 
-    - How to handle uncertainty? (This is two-fold: how to account for uncertainty in the input data and how to assess uncertainty in our model outputs.)
-    - How will our model process work with other types of interventions beyond IFA, MMS, and IV iron? 
+  - Are there additional covariates that should be included in the model? And if we add more covariates, 
+    which covariates will be most relevant to which cost categories in which interventions? 
+  - Should we pool data across interventions for certain cost categories? Which categories and which interventions?
+    We have tested this out with IFA and MMS, because they are assumed to only differ in product cost. This may be more 
+    difficult for other interventions such as IV iron, which has a relatively small amount of observed cost data 
+    and is expected to differ greatly in multiple cost categories compared to other modeled interventions.
+  - How can we account for uncertainty? (Note: this is two-fold: how to quantify our confidence in the costs
+    reported by included studies, and how to propagate that uncertainty through our model outputs.)
+  - How will our model process work with other types of interventions beyond IFA, MMS, and IV iron? 
+  - How do our model outputs compare to modeled or observed costs reported in the literature or by other costing tools? 
 
 .. _costing_mr_intervention_specific_considerations:
 
