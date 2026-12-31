@@ -234,7 +234,7 @@ Below are the steps we follow for our meta-regression analysis using MR-BRT:
 described above: 
 
   - If there are sufficient observed costs such that each of the 4 categories (product, personnel, distribution, admin) 
-    are represented by at least one row, we can filter the input data to observed only.
+    are represented by at least one row, we can filter the input data to observed only, removing modeled costs.
   - If there are sufficient observed costs such that each of the 3 admin categories are represented, we can un-collapse 
     these and calculate beta-coefficients for all 6 categories (product, personnel, distribution, admin, training, infrastructure).
   - After making the above adjustments, if there are more than 2 rows of different locations for personnel costs, we may
@@ -242,11 +242,12 @@ described above:
     personnel costs. Below is a description of how we could go about incorporating these covariates into the model:
 
      a. First, pull from GBD the explanatory variables of interest, such as SDI (GBD 2023 ID 881), GDP per capita
-        (GBD 2023 ID 851), or median household consumption (GBD 2025 ID 2663). When pulling these from GBD, use the `locaton` column
-        from the cost data and map to a GBD location (i.e., either a country or group of countries, such as World Bank low income)
-        and the `data_year` column to ensure the covariate corresponds to the year the cost was observed.
+        (GBD 2023 ID 851), or median household consumption (GBD 2025 ID 2663). When pulling these from GBD, 
+        use the ``location`` column from the cost data and map to a GBD location (i.e., either a country or group of countries,
+        such as World Bank low income) and the ``data_year`` column to ensure the covariate corresponds to the year the cost 
+        was observed.
 
-     b. Next, merge the GBD data with the cost data, such that each row in our cost data has a column (e.g., `sdi`) with the
+     b. Next, merge the GBD data with the cost data, such that each row in our cost data has a column (e.g., ``sdi``) with the
         corresponding value from the GBD data.
 
      c. Finally, we can incorporate the covariate into our model. For example, if we are including SDI as a covariate for
