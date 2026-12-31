@@ -1956,5 +1956,5 @@ Wave III
     - TBD
   * - There is an issue in which the targeted SQ-LNS intervention results in 100% received exposure in the 18-59 month age group (SQLNS effects on stunting applied universally to targeted and untargeted locations for this age group). `See demonstration of this issue here <https://github.com/ihmeuw/vivarium_research_nutrition_optimization/pull/272>`__
     - Targeted SQ-LNS intervention implementation was written to apply to ``sqlns_coverage==covered``, but should apply to ``sqlns_coverage.isin(['covered','recieved'])``
-    - Engineers to update
+    - Engineers to update (`see relevant ticket MIC-7968 here <https://jira.ihme.washington.edu/browse/MIC-7968>`__)
     - Does not apply to standard JKUAT runs (which are national-level only), but should be updated before Osoti's subnational runs and in advance of future NO publication runs
