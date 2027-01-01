@@ -29,8 +29,11 @@ food recall [NBS-NPS-Wave5]_.
 
 .. note::
 
-  Data collection occurred during the COVID-19 pandemic, which may have
-  disrupted the price of goods and affected what households ate.
+  Data collection for NPS Wave 5 occurred during the COVID-19 pandemic, which may have
+  disrupted the price of goods and impacted household consumption. NPS Wave 4 occurred
+  from 2014 to 2015, which is now over 10 years old, and a Wave 6 has not been implemented yet.
+  It may be useful to conduct more thorough investigation of the impact of COVID-19 on NPS Wave 5
+  to determine if it would be the best source to use.
 
 Household Budget Survey 2017–2018
 +++++++++++++++++++++++++++++++++
@@ -44,9 +47,9 @@ a household diary recording daily consumption and expenditure over 14 days
 .. note::
 
   The HBS only collected data for the Mainland and excluded Zanzibar
-  [NBS-HBS-2018]_. Additionally, food diaries and 14-day recalls were found to
+  [NBS-HBS-2018]_. Additionally, [Ameye-2021]_ found that 14-day recalls
   underestimate nutrient consumption compared with personal-diary benchmarks,
-  while the 7-day recall performed better [Ameye-2021]_.
+  while a 7-day recall performed better. 
 
 Data needs
 ++++++++++
@@ -54,18 +57,19 @@ Data needs
 Coverage and vehicle intake
 ---------------------------
 
-:ref:`Coverage <lsff_2026_coverage>` is calculated as the share of households
-consuming the vehicle in the survey recall period, stratified by wealth
-quintile.
+:ref:`Coverage <lsff_2026_coverage>` can be calculated using microdata from either survey 
+as the share of households consuming the vehicle in the survey recall 
+period, and can be stratified by
+:ref:`wealth quintile <lsff_2026_tanzania_wealth_quintile>`. 
 
-The survey measures household intake in grams per day. Household quantity is
+Both surveys measure household intake in grams per day. Household quantity can be
 divided by the household's total
-:ref:`adult female equivalents (AFE) <lsff_2026_tanzania_afe>` to give intake
-per AFE. Individual intake is the household's intake per AFE multiplied by the
-person's own AFE weight, which depends on their age and sex, assuming food is
+:ref:`adult female equivalents (AFE) <lsff_2026_tanzania_afe>` to give household intake
+per AFE. Individual intake can then be calculated by taking the household's intake per AFE multiplied by the
+person's own AFE weight. This method assumes food is
 shared within the household in proportion to energy needs. Mean and standard
-deviation (SD) are reported among consumers and across all households, by
-wealth quintile, age group, and sex. The SD reflects variation between
+deviation (SD) calculations can be stratified by wealth quintile, age group, 
+and sex using the microdata from either survey. The SD reflects variation between
 households, because the distribution is built from household-level intake and
 then scaled to individuals.
 
@@ -84,7 +88,12 @@ Stratifications
 ---------------
 
 Results are stratified by wealth quintile, which is built from each survey's
-household assets, and by age group and sex, which enter through AFE.
+household assets, and by age group and sex. Age and sex differences in
+individual intake come from two sources: each person's own AFE weight, and
+differences in the households that people of a given age and sex live in, for
+example if young children are concentrated in poorer or larger households.
+
+.. _lsff_2026_tanzania_wealth_quintile:
 
 Wealth quintile
 ~~~~~~~~~~~~~~~
